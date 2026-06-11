@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Meu Perfil - FAU PREP">
+    <title>Meu Perfil | FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-dark); font-family: 'Inter', sans-serif; color: var(--text-primary); transition: all 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* HEADER */
+        header { background: var(--bg-darker); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        header .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo img { height: 40px; width: auto; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--text-primary); cursor: pointer; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--primary); }
+        .user-menu { display: flex; align-items: center; gap: 20px; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+        .theme-toggle { background: var(--bg-card); border: 1px solid var(--border); border-radius: 40px; padding: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+        .menu-mobile { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px; flex-direction: column; gap: 16px; z-index: 999; }
+        .menu-mobile a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; }
+        .menu-mobile a.active { color: var(--primary); }
+
+        /* MAIN */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        .page-title { margin-bottom: 28px; }
+        .page-title h1 { font-size: 1.75rem; font-weight: 700; }
+        .page-title p { color: var(--text-secondary); margin-top: 4px; }
+
+        /* PROFILE HEADER */
+        .profile-header { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
+        .profile-avatar { position: relative; }
+        .avatar-large { width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 700; border: 3px solid var(--border); }
+        .avatar-badge { position: absolute; bottom: 5px; right: 5px; background: var(--success); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-darker); cursor: pointer; }
+        .avatar-badge i { font-size: 0.8rem; color: white; }
+        .profile-info h2 { font-size: 1.5rem; margin-bottom: 8px; }
+        .profile-info .profile-email { color: var(--text-secondary); margin-bottom: 12px; }
+        .profile-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+        .profile-meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-secondary); }
+        .profile-actions { margin-left: auto; display: flex; gap: 12px; }
+
+        /* TABS */
+        .profile-tabs { display: flex; gap: 8px; margin-bottom: 28px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .tab-btn { padding: 12px 24px; background: transparent; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 10px; }
+        .tab-btn i { font-size: 1rem; }
+        .tab-btn:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+
+        /* CARDS */
+        .tab-content { display: none; animation: fadeInUp 0.3s ease; }
+        .tab-content.active { display: block; }
+        .settings-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+        .card-header { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+        .card-header h2 { font-size: 1.25rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .card-header h2 i { color: var(--primary); }
+        .card-header p { font-size: 0.875rem; color: var(--text-secondary); margin-top: 6px; }
+        .card-body { padding: 28px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); }
+        .form-group label i { margin-right: 6px; width: 18px; }
+        .form-group input, .form-group select, .form-group textarea { padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; font-size: 0.875rem; color: var(--text-primary); font-family: 'Inter', sans-serif; transition: all 0.2s ease; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+        .form-row { display: flex; gap: 16px; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+        .btn { padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.05); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+
+        /* HISTÓRICO */
+        .history-list { display: flex; flex-direction: column; gap: 16px; }
+        .history-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; transition: all 0.2s ease; flex-wrap: wrap; gap: 12px; }
+        .history-item:hover { border-color: var(--primary); }
+        .history-info { display: flex; align-items: center; gap: 12px; }
+        .history-icon { width: 40px; height: 40px; background: rgba(67, 97, 238, 0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .history-icon i { font-size: 1.25rem; color: var(--primary); }
+        .history-details h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
+        .history-details p { font-size: 0.7rem; color: var(--text-muted); }
+        .history-status { padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+        .history-status.success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+
+        .toast { position: fixed; bottom: 30px; right: 30px; background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 10px; z-index: 2001; animation: slideIn 0.3s ease; font-size: 0.8rem; }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; }
+            .menu-mobile.active { display: flex; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .profile-actions { margin-left: 0; justify-content: center; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+            .profile-tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo"><a href="dashboard.html"><img src="../assets/logo (2).png" alt="FAU PREP"></a></div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            
+            <a href="home.html">Início</a>
+            <a href="simulados.html">Simulados</a>
+            <a href="provas.html">Provas</a>
+            <a href="resumos.html">Resumos</a>
+            <a href="progresso.html">Meu Progresso</a>
+            <a href="perfil.html" class="active">Perfil</a>
+            <a href="upgrade.html">Premium</a>
+        </nav>
+        <div class="user-menu">
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+            <div class="user-avatar" id="userAvatar">ES</div>
+        </div>
+    </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+    <a href="home.html">Início</a>
+        <a href="simulados.html">Simulados</a>
+        <a href="provas.html" class="active">Provas</a>
+        <a href="resumos.html">Resumos</a>
+        <a href="progresso.html">Meu Progresso</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="upgrade.html">Premium</a>
+</div>
+
+<main class="main-content">
+    <div class="page-title">
+        <h1><i class="fas fa-user-circle"></i> Meu Perfil</h1>
+        <p>Gerencie suas informações pessoais e preferências</p>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <div class="avatar-large" id="avatarLarge">ES</div>
+            <div class="avatar-badge" onclick="showToast('Funcionalidade em desenvolvimento', 'info')"><i class="fas fa-camera"></i></div>
+        </div>
+        <div class="profile-info">
+            <h2 id="profileName">Estudante Silva</h2>
+            <p class="profile-email" id="profileEmail">estudante@email.com</p>
+            <div class="profile-meta">
+                <div class="profile-meta-item"><i class="fas fa-calendar-alt"></i> Membro desde: <span id="memberSince">Junho 2025</span></div>
+                <div class="profile-meta-item"><i class="fas fa-graduation-cap"></i> Plano: <span id="planName" class="badge-premium">Premium</span></div>
+            </div>
+        </div>
+        <div class="profile-actions">
+            <button class="btn btn-outline" id="upgradePlanBtn"><i class="fas fa-crown"></i> Upgrade</button>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="profile-tabs">
+        <button class="tab-btn active" data-tab="dados"><i class="fas fa-user"></i> Dados Pessoais</button>
+        <button class="tab-btn" data-tab="seguranca"><i class="fas fa-lock"></i> Segurança</button>
+        <button class="tab-btn" data-tab="assinatura"><i class="fas fa-credit-card"></i> Assinatura</button>
+        <button class="tab-btn" data-tab="historico"><i class="fas fa-history"></i> Histórico</button>
+    </div>
+
+    <!-- TAB DADOS PESSOAIS -->
+    <div class="tab-content active" id="tab-dados">
+        <div class="settings-card">
+            <div class="card-header"><h2><i class="fas fa-user-edit"></i> Informações Pessoais</h2><p>Atualize seus dados cadastrais</p></div>
+            <div class="card-body">
+                <form id="formDados">
+                    <div class="form-grid">
+                        <div class="form-group"><label><i class="fas fa-user"></i> Nome completo</label><input type="text" id="nome" value="Estudante Silva"></div>
+                        <div class="form-group"><label><i class="fas fa-envelope"></i> E-mail</label><input type="email" id="email" value="estudante@email.com"></div>
+                        <div class="form-group"><label><i class="fas fa-phone"></i> Telefone</label><input type="text" id="telefone" value="+244 923 456 789"></div>
+                        <div class="form-group"><label><i class="fas fa-calendar"></i> Data de Nascimento</label><input type="date" id="dataNascimento" value="2000-01-15"></div>
+                        <div class="form-group"><label><i class="fas fa-graduation-cap"></i> Curso de Interesse</label><select id="curso"><option value="Medicina">Medicina</option><option value="Engenharia" selected>Engenharia</option><option value="Direito">Direito</option><option value="Economia">Economia</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Cidade</label><input type="text" id="cidade" value="Luanda"></div>
+                    </div>
+                    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="resetFormDados()">Cancelar</button><button type="submit" class="btn btn-primary">Salvar Alterações</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB SEGURANÇA -->
+    <div class="tab-content" id="tab-seguranca">
+        <div class="settings-card">
+            <div class="card-header"><h2><i class="fas fa-shield-alt"></i> Segurança da Conta</h2><p>Altere sua senha e configure segurança</p></div>
+            <div class="card-body">
+                <form id="formSeguranca">
+                    <div class="form-grid">
+                        <div class="form-group"><label><i class="fas fa-key"></i> Senha atual</label><input type="password" id="senhaAtual" placeholder="Digite sua senha atual"></div>
+                        <div class="form-group"><label><i class="fas fa-lock"></i> Nova senha</label><input type="password" id="novaSenha" placeholder="Mínimo 6 caracteres"></div>
+                        <div class="form-group"><label><i class="fas fa-check-circle"></i> Confirmar nova senha</label><input type="password" id="confirmarSenha" placeholder="Confirme a nova senha"></div>
+                    </div>
+                    <div class="form-actions"><button type="submit" class="btn btn-primary">Alterar Senha</button></div>
+                </form>
+            </div>
+        </div>
+        <div class="settings-card" style="margin-top: 24px;">
+            <div class="card-header"><h2><i class="fas fa-trash-alt"></i> Excluir Conta</h2><p>Remova permanentemente sua conta</p></div>
+            <div class="card-body"><p style="color: var(--text-secondary); margin-bottom: 20px;">Ao excluir sua conta, todos os seus dados serão removidos permanentemente.</p><button class="btn btn-danger" onclick="deleteAccount()"><i class="fas fa-exclamation-triangle"></i> Excluir Minha Conta</button></div>
+        </div>
+    </div>
+
+    <!-- TAB ASSINATURA -->
+    <div class="tab-content" id="tab-assinatura">
+        <div class="settings-card">
+            <div class="card-header"><h2><i class="fas fa-crown"></i> Meu Plano</h2><p>Informações sobre sua assinatura</p></div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div class="form-group"><label>Plano atual</label><div><span class="badge-premium" style="background: linear-gradient(135deg, var(--warning), #d97706); padding: 6px 16px; border-radius: 20px; display: inline-block;">Premium Semestral</span></div></div>
+                    <div class="form-group"><label>Status</label><div><span class="badge-active" style="background: rgba(16,185,129,0.2); color: var(--success); padding: 6px 16px; border-radius: 20px; display: inline-block;">Ativo</span></div></div>
+                    <div class="form-group"><label>Data de início</label><div>15/01/2025</div></div>
+                    <div class="form-group"><label>Data de expiração</label><div>15/07/2025</div></div>
+                    <div class="form-group"><label>Próxima cobrança</label><div>15/07/2025 - 5.000 Kz</div></div>
+                </div>
+                <div class="form-actions"><button class="btn btn-outline" id="cancelSubscriptionBtn"><i class="fas fa-ban"></i> Cancelar Assinatura</button><button class="btn btn-primary" id="renewSubscriptionBtn"><i class="fas fa-sync-alt"></i> Renovar Agora</button></div>
+            </div>
+        </div>
+        <div class="settings-card" style="margin-top: 24px;"><div class="card-header"><h2><i class="fas fa-history"></i> Histórico de Pagamentos</h2></div><div class="card-body"><div class="history-list" id="paymentHistory"></div></div></div>
+    </div>
+
+    <!-- TAB HISTÓRICO -->
+    <div class="tab-content" id="tab-historico">
+        <div class="settings-card"><div class="card-header"><h2><i class="fas fa-clock"></i> Atividades Recentes</h2></div><div class="card-body"><div class="history-list" id="activitiesList"></div></div></div>
+    </div>
+</main>
+
+<script>
+    let currentUser = null;
+
+    function loadSession() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { currentUser = JSON.parse(saved); updateProfileUI(); } }
+    function updateProfileUI() { if (currentUser) { document.getElementById('userAvatar').innerText = currentUser.name.substring(0, 2).toUpperCase(); document.getElementById('avatarLarge').innerText = currentUser.name.substring(0, 2).toUpperCase(); document.getElementById('profileName').innerText = currentUser.name; document.getElementById('profileEmail').innerText = currentUser.email; document.getElementById('nome').value = currentUser.name; document.getElementById('email').value = currentUser.email; } }
+
+    function showToast(msg, type) { const t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}"></i><span>${msg}</span>`; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+
+    document.getElementById('formDados')?.addEventListener('submit', (e) => { e.preventDefault(); showToast('Dados atualizados com sucesso!', 'success'); });
+    document.getElementById('formSeguranca')?.addEventListener('submit', (e) => { e.preventDefault(); const nova = document.getElementById('novaSenha').value, confirma = document.getElementById('confirmarSenha').value; if (nova.length < 6) showToast('A senha deve ter no mínimo 6 caracteres', 'error'); else if (nova !== confirma) showToast('As senhas não coincidem', 'error'); else showToast('Senha alterada com sucesso!', 'success'); });
+    function resetFormDados() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { const user = JSON.parse(saved); document.getElementById('nome').value = user.name; document.getElementById('email').value = user.email; } showToast('Alterações canceladas', 'info'); }
+    function deleteAccount() { if (confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita.')) showToast('Conta excluída com sucesso', 'success'); }
+    document.getElementById('upgradePlanBtn')?.addEventListener('click', () => showToast('Redirecionando para planos...', 'info'));
+    document.getElementById('cancelSubscriptionBtn')?.addEventListener('click', () => showToast('Assinatura cancelada com sucesso', 'success'));
+    document.getElementById('renewSubscriptionBtn')?.addEventListener('click', () => showToast('Renovação processada com sucesso!', 'success'));
+
+    const pagamentos = [{ data: "15/01/2025", valor: "5.000 Kz", status: "sucesso", metodo: "Multicaixa Express" }, { data: "15/12/2024", valor: "5.000 Kz", status: "sucesso", metodo: "Multicaixa Express" }];
+    const atividades = [{ data: "15/06/2025", acao: "Simulado Concluído", detalhe: "Matemática - Nível Médio", status: "sucesso" }, { data: "14/06/2025", acao: "Prova Visualizada", detalhe: "Matemática 2024", status: "sucesso" }, { data: "13/06/2025", acao: "Resumo Baixado", detalhe: "Física - Mecânica", status: "sucesso" }, { data: "12/06/2025", acao: "Simulado Iniciado", detalhe: "Português - Interpretação", status: "sucesso" }];
+
+    function renderPaymentHistory() { const container = document.getElementById('paymentHistory'); container.innerHTML = pagamentos.map(p => `<div class="history-item"><div class="history-info"><div class="history-icon"><i class="fas fa-credit-card"></i></div><div class="history-details"><h4>${p.data}</h4><p>${p.metodo}</p></div></div><div><span class="history-status success">${p.status === 'sucesso' ? '✓ Pago' : 'Pendente'}</span><span style="margin-left:16px; font-weight:600;">${p.valor}</span></div></div>`).join(''); }
+    function renderActivities() { const container = document.getElementById('activitiesList'); container.innerHTML = atividades.map(a => `<div class="history-item"><div class="history-info"><div class="history-icon"><i class="fas ${a.acao === 'Simulado Concluído' ? 'fa-clipboard-list' : a.acao === 'Prova Visualizada' ? 'fa-file-alt' : 'fa-book-open'}"></i></div><div class="history-details"><h4>${a.acao}</h4><p>${a.detalhe}</p></div></div><div><span class="history-status success">${a.data}</span></div></div>`).join(''); }
+
+    const tabs = document.querySelectorAll('.tab-btn'); const contents = { dados: document.getElementById('tab-dados'), seguranca: document.getElementById('tab-seguranca'), assinatura: document.getElementById('tab-assinatura'), historico: document.getElementById('tab-historico') };
+    tabs.forEach(tab => { tab.addEventListener('click', () => { const tabId = tab.dataset.tab; tabs.forEach(t => t.classList.remove('active')); tab.classList.add('active'); Object.values(contents).forEach(content => { if (content) content.classList.remove('active'); }); if (contents[tabId]) contents[tabId].classList.add('active'); }); });
+
+    function initTheme() { const saved = localStorage.getItem('theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuMobile = document.getElementById('menuMobile');
+    if (menuToggle) menuToggle.addEventListener('click', () => menuMobile.classList.toggle('active'));
+
+    loadSession();
+    renderPaymentHistory();
+    renderActivities();
+</script>
+</body>
+</html>

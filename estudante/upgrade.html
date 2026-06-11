@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Upgrade para Premium - FAU PREP">
+    <title>Upgrade Premium | FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-dark); font-family: 'Inter', sans-serif; color: var(--text-primary); transition: all 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* HEADER */
+        header { background: var(--bg-darker); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        header .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo img { height: 40px; width: auto; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--text-primary); cursor: pointer; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--primary); }
+        .user-menu { display: flex; align-items: center; gap: 20px; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+        .theme-toggle { background: var(--bg-card); border: 1px solid var(--border); border-radius: 40px; padding: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+        .menu-mobile { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px; flex-direction: column; gap: 16px; z-index: 999; }
+        .menu-mobile a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; }
+        .menu-mobile a.active { color: var(--primary); }
+
+        /* MAIN */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        .page-title { margin-bottom: 28px; }
+        .page-title h1 { font-size: 1.75rem; font-weight: 700; }
+        .page-title p { color: var(--text-secondary); margin-top: 4px; }
+
+        /* PLANS */
+        .plans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 40px; }
+        .plan-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px; overflow: hidden; transition: all 0.3s ease; position: relative; }
+        .plan-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: var(--neon-glow); }
+        .plan-card.popular { border: 2px solid var(--warning); }
+        .popular-badge { position: absolute; top: -12px; right: 24px; background: linear-gradient(135deg, var(--warning), #d97706); color: white; padding: 4px 20px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+        .plan-header { padding: 32px 28px; text-align: center; border-bottom: 1px solid var(--border); }
+        .plan-icon { font-size: 3rem; color: var(--primary); margin-bottom: 16px; }
+        .plan-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+        .plan-price { font-size: 2.5rem; font-weight: 800; margin-bottom: 4px; }
+        .plan-price small { font-size: 0.875rem; font-weight: 400; color: var(--text-secondary); }
+        .plan-duration { font-size: 0.875rem; color: var(--text-secondary); }
+        .plan-body { padding: 28px; }
+        .plan-features { list-style: none; margin-bottom: 28px; }
+        .plan-features li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+        .plan-features li i { width: 22px; font-size: 1rem; }
+        .plan-features li .fa-check-circle { color: var(--success); }
+        .plan-features li .fa-times-circle { color: var(--text-muted); }
+
+        /* STEPS */
+        .steps-container { margin-top: 40px; }
+        .step { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; margin-bottom: 24px; transition: all 0.3s ease; }
+        .step-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .step-number { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .step-title { font-size: 1.125rem; font-weight: 600; }
+        .step-content { padding-left: 56px; }
+        .bank-info { background: rgba(67, 97, 238, 0.1); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 16px 0; }
+        .bank-info h4 { margin-bottom: 12px; color: var(--primary-light); }
+        .bank-info p { margin: 8px 0; font-size: 0.875rem; }
+        .bank-info .copy-btn { background: var(--bg-card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.7rem; cursor: pointer; margin-left: 10px; }
+        .upload-area { border: 2px dashed var(--border); border-radius: 16px; padding: 30px; text-align: center; cursor: pointer; transition: all 0.3s ease; margin-top: 16px; }
+        .upload-area:hover { border-color: var(--primary); background: rgba(67, 97, 238, 0.05); }
+        .upload-area i { font-size: 48px; color: var(--primary); margin-bottom: 12px; }
+        .file-info { margin-top: 16px; padding: 12px; background: var(--bg-card); border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; }
+        .btn { padding: 12px 28px; border-radius: 12px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.05); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-warning:hover { background: #d97706; transform: translateY(-2px); }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(20px); z-index: 2000; justify-content: center; align-items: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-darker); border: 1px solid var(--border); border-radius: 24px; max-width: 500px; width: 90%; animation: fadeInUp 0.3s ease; }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { font-size: 1.2rem; }
+        .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary); }
+        .modal-body { padding: 24px; text-align: center; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; }
+
+        .toast { position: fixed; bottom: 30px; right: 30px; background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 10px; z-index: 2001; animation: slideIn 0.3s ease; font-size: 0.8rem; }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.info { border-left: 4px solid var(--info); }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; }
+            .menu-mobile.active { display: flex; }
+            .plans-grid { grid-template-columns: 1fr; }
+            .step-content { padding-left: 0; margin-top: 16px; }
+            .step-header { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo"><a href="dashboard.html"><img src="../assets/logo (2).png" alt="FAU PREP"></a></div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <a href="home.html">Início</a>
+            <a href="simulados.html">Simulados</a>
+            <a href="provas.html">Provas</a>
+            <a href="resumos.html">Resumos</a>
+            <a href="progresso.html">Meu Progresso</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="upgrade.html" class="active">Premium</a>
+        </nav>
+        <div class="user-menu">
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+            <div class="user-avatar" id="userAvatar">ES</div>
+        </div>
+    </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+    <a href="home.html">Início</a>
+        <a href="simulados.html">Simulados</a>
+        <a href="provas.html" class="active">Provas</a>
+        <a href="resumos.html">Resumos</a>
+        <a href="progresso.html">Meu Progresso</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="upgrade.html" class="active">Premium</a>
+</div>
+
+<main class="main-content">
+    <div class="page-title">
+        <h1><i class="fas fa-crown"></i> Upgrade para Premium</h1>
+        <p>Desbloqueie todo o potencial da plataforma e garanta sua aprovação</p>
+    </div>
+
+    <!-- PLANOS -->
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-header"><div class="plan-icon"><i class="fas fa-gift"></i></div><div class="plan-name">Grátis</div><div class="plan-price">0 Kz</div><div class="plan-duration">Sempre grátis</div></div>
+            <div class="plan-body"><ul class="plan-features"><li><i class="fas fa-check-circle"></i> 3 provas demonstrativas</li><li><i class="fas fa-check-circle"></i> 2 resumos gratuitos</li><li><i class="fas fa-check-circle"></i> 1 simulado básico</li><li><i class="fas fa-times-circle"></i> Correção automática</li><li><i class="fas fa-times-circle"></i> Estatísticas avançadas</li><li><i class="fas fa-times-circle"></i> Download de PDFs</li></ul></div>
+        </div>
+        <div class="plan-card popular">
+            <div class="popular-badge">⭐ Mais Popular</div>
+            <div class="plan-header"><div class="plan-icon"><i class="fas fa-crown"></i></div><div class="plan-name">Premium</div><div class="plan-price">5.000 Kz</div><div class="plan-duration">Acesso por 6 meses</div></div>
+            <div class="plan-body"><ul class="plan-features"><li><i class="fas fa-check-circle"></i> Todas as 50+ provas</li><li><i class="fas fa-check-circle"></i> Todos os resumos</li><li><i class="fas fa-check-circle"></i> 20+ simulados completos</li><li><i class="fas fa-check-circle"></i> Correção automática</li><li><i class="fas fa-check-circle"></i> Estatísticas avançadas</li><li><i class="fas fa-check-circle"></i> Download de PDFs</li><li><i class="fas fa-check-circle"></i> Suporte prioritário</li></ul><button class="btn btn-primary" id="selectPremiumBtn" style="width:100%; justify-content:center;">Selecionar Plano Premium</button></div>
+        </div>
+    </div>
+
+    <!-- FLUXO DE PAGAMENTO -->
+    <div class="steps-container">
+        <!-- PASSO 1: SOLICITAR DADOS BANCÁRIOS -->
+        <div class="step" id="step1">
+            <div class="step-header"><div class="step-number">1</div><div class="step-title">Solicitar Dados Bancários</div></div>
+            <div class="step-content"><p>Preencha seu e-mail para receber as coordenadas bancárias e instruções de pagamento.</p>
+                <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;"><input type="email" id="emailPagamento" placeholder="seu@email.com" style="flex:1; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary);"><button class="btn btn-primary" id="solicitarDadosBtn"><i class="fas fa-envelope"></i> Solicitar por E-mail</button></div>
+                <div id="solicitarStatus" style="margin-top: 12px; font-size: 0.8rem;"></div>
+            </div>
+        </div>
+
+        <!-- PASSO 2: DADOS BANCÁRIOS (aparece após solicitar) -->
+        <div class="step" id="step2" style="display: none;">
+            <div class="step-header"><div class="step-number">2</div><div class="step-title">Dados Bancários</div></div>
+            <div class="step-content">
+                <div class="bank-info"><h4><i class="fas fa-university"></i> Dados para Transferência</h4>
+                    <p><strong>Banco:</strong> Banco Angolano de Investimentos (BAI)</p>
+                    <p><strong>Titular:</strong> FAU PREP - Educação LTDA</p>
+                    <p><strong>NIB:</strong> 0035 0123 4567 8901 2345 6 <button class="copy-btn" onclick="copyText('0035 0123 4567 8901 2345 6')"><i class="fas fa-copy"></i> Copiar</button></p>
+                    <p><strong>IBAN:</strong> AO06 0040 0000 1234 5678 9012 3 <button class="copy-btn" onclick="copyText('AO06 0040 0000 1234 5678 9012 3')"><i class="fas fa-copy"></i> Copiar</button></p>
+                    <p><strong>SWIFT/BIC:</strong> BAIPAOLU <button class="copy-btn" onclick="copyText('BAIPAOLU')"><i class="fas fa-copy"></i> Copiar</button></p>
+                    <p><strong>Valor:</strong> 5.000 Kz</p>
+                    <p><strong>Descrição:</strong> Assinatura Premium FAU PREP - [Seu Nome]</p>
+                </div>
+                <p style="margin-top: 12px;">Após realizar a transferência, anexe o comprovativo abaixo.</p>
+            </div>
+        </div>
+
+        <!-- PASSO 3: ENVIAR COMPROVATIVO -->
+        <div class="step" id="step3" style="display: none;">
+            <div class="step-header"><div class="step-number">3</div><div class="step-title">Enviar Comprovativo</div></div>
+            <div class="step-content">
+                <div class="upload-area" id="uploadArea"><i class="fas fa-cloud-upload-alt"></i><p>Clique ou arraste o comprovativo aqui</p><p style="font-size: 0.7rem; color: var(--text-muted);">Formatos: PDF, JPG, PNG (Max: 5MB)</p><input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;"></div>
+                <div id="fileInfo" style="margin-top: 16px; text-align: center;"></div>
+                <div style="margin-top: 20px;"><label><i class="fas fa-comment"></i> Observação (opcional)</label><textarea id="observacao" rows="3" style="width:100%; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); margin-top: 8px;" placeholder="Digite alguma observação sobre o pagamento..."></textarea></div>
+                <div style="margin-top: 20px;"><button class="btn btn-success" id="enviarComprovanteBtn" disabled><i class="fas fa-paper-plane"></i> Enviar Comprovativo</button></div>
+                <div id="envioStatus" style="margin-top: 12px; font-size: 0.8rem;"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL SUCESSO -->
+<div class="modal" id="successModal">
+    <div class="modal-content"><div class="modal-header"><h3><i class="fas fa-check-circle"></i> Comprovativo Enviado!</h3><button class="modal-close" id="closeSuccessModal">&times;</button></div>
+        <div class="modal-body"><i class="fas fa-envelope" style="font-size: 48px; color: var(--success); margin-bottom: 16px;"></i><p>Seu comprovativo foi enviado com sucesso!</p><p style="color: var(--text-secondary); margin-top: 12px;">Nossa equipa irá analisar e confirmar o pagamento em até 24h úteis. Você receberá uma notificação por e-mail.</p></div>
+        <div class="modal-footer"><button class="btn btn-primary" id="closeSuccessBtn">OK</button></div>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    let selectedFile = null;
+
+    function loadSession() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { currentUser = JSON.parse(saved); document.getElementById('userAvatar').innerText = currentUser.name.substring(0, 2).toUpperCase(); document.getElementById('emailPagamento').value = currentUser.email; } else { document.getElementById('userAvatar').innerText = 'ES'; } }
+    loadSession();
+
+    function showToast(msg, type) { const t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}"></i><span>${msg}</span>`; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+    function copyText(text) { navigator.clipboard.writeText(text); showToast('Copiado para a área de transferência!', 'success'); }
+
+    document.getElementById('selectPremiumBtn')?.addEventListener('click', () => { document.getElementById('step1').scrollIntoView({ behavior: 'smooth' }); showToast('Preencha seu e-mail para receber os dados bancários', 'info'); });
+
+    document.getElementById('solicitarDadosBtn')?.addEventListener('click', function() {
+        const email = document.getElementById('emailPagamento').value;
+        if (!email) { showToast('Por favor, informe seu e-mail', 'error'); return; }
+        const statusDiv = document.getElementById('solicitarStatus');
+        statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando solicitação...';
+        setTimeout(() => {
+            statusDiv.innerHTML = '<i class="fas fa-check-circle" style="color: var(--success);"></i> Dados bancários enviados para o seu e-mail!';
+            document.getElementById('step2').style.display = 'block';
+            document.getElementById('step3').style.display = 'block';
+            showToast('E-mail enviado com as coordenadas bancárias!', 'success');
+        }, 1500);
+    });
+
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    if (uploadArea) { uploadArea.addEventListener('click', () => fileInput.click()); uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.borderColor = 'var(--primary)'; }); uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = 'var(--border)'; }); uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.style.borderColor = 'var(--border)'; const file = e.dataTransfer.files[0]; if (file) handleFile(file); }); }
+    fileInput?.addEventListener('change', (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+
+    function handleFile(file) { const validTypes = ['application/pdf', 'image/jpeg', 'image/png']; if (!validTypes.includes(file.type)) { showToast('Formato inválido! Use PDF, JPG ou PNG.', 'error'); return; } if (file.size > 5 * 1024 * 1024) { showToast('Arquivo muito grande! Máximo 5MB.', 'error'); return; } selectedFile = file; document.getElementById('fileInfo').innerHTML = `<div class="file-info"><i class="fas fa-file-pdf"></i> ${file.name} - ${(file.size / 1024).toFixed(2)} KB<button class="btn btn-outline" style="margin-left: 10px; padding: 4px 8px;" onclick="clearFile()"><i class="fas fa-times"></i></button></div>`; document.getElementById('enviarComprovanteBtn').disabled = false; }
+
+    function clearFile() { selectedFile = null; document.getElementById('fileInfo').innerHTML = ''; document.getElementById('enviarComprovanteBtn').disabled = true; }
+
+    document.getElementById('enviarComprovanteBtn')?.addEventListener('click', function() {
+        if (!selectedFile) { showToast('Selecione um comprovativo primeiro!', 'error'); return; }
+        const observacao = document.getElementById('observacao').value;
+        const statusDiv = document.getElementById('envioStatus');
+        statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando comprovativo...';
+        setTimeout(() => {
+            statusDiv.innerHTML = '';
+            document.getElementById('successModal').classList.add('active');
+            clearFile();
+            document.getElementById('observacao').value = '';
+            showToast('Comprovativo enviado com sucesso! Aguarde confirmação.', 'success');
+        }, 2000);
+    });
+
+    document.getElementById('closeSuccessModal')?.addEventListener('click', () => document.getElementById('successModal').classList.remove('active'));
+    document.getElementById('closeSuccessBtn')?.addEventListener('click', () => document.getElementById('successModal').classList.remove('active'));
+
+    function initTheme() { const saved = localStorage.getItem('theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuMobile = document.getElementById('menuMobile');
+    if (menuToggle) menuToggle.addEventListener('click', () => menuMobile.classList.toggle('active'));
+</script>
+</body>
+</html>

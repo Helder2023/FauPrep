@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Gestão de Utilizadores - FAU PREP Admin">
+    <title>Admin | Utilizadores - FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        /* ========== VARIÁVEIS ========== */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --active-bg: rgba(67, 97, 238, 0.12);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+            --active-bg: rgba(67, 97, 238, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== SIDEBAR ========== */
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: var(--bg-darker);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: var(--border); }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        .sidebar-header { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .sidebar-header .logo { height: 42px; width: auto; }
+        .logo-text { font-weight: 700; font-size: 1.125rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-badge { font-size: 0.625rem; background: rgba(67, 97, 238, 0.15); padding: 2px 8px; border-radius: 20px; color: var(--primary-light); }
+
+        .stats-mini {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 16px 24px;
+            border: 1px solid var(--border);
+        }
+        .stat-item { display: flex; justify-content: space-between; margin-bottom: 12px; }
+        .stat-label { font-size: 0.75rem; color: var(--text-secondary); }
+        .stat-value { font-weight: 600; font-size: 0.875rem; }
+        .stat-value.premium { color: var(--warning); }
+
+        .sidebar-nav { padding: 0 12px 24px; }
+        .nav-section { margin-bottom: 8px; }
+        .nav-section-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--text-muted); padding: 12px 12px 8px; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .nav-link i { width: 22px; font-size: 1.125rem; }
+        .nav-link span { font-size: 0.875rem; font-weight: 500; }
+        .nav-link:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .nav-link.active { background: var(--active-bg); color: var(--primary-light); border-left: 3px solid var(--primary); }
+        .nav-divider { height: 1px; background: var(--border); margin: 16px 12px; }
+
+        .nav-dropdown { border-radius: 12px; margin-bottom: 4px; }
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .dropdown-header-left { display: flex; align-items: center; gap: 12px; }
+        .dropdown-header-left i { width: 22px; font-size: 1.125rem; }
+        .dropdown-header-left span { font-size: 0.875rem; font-weight: 500; }
+        .dropdown-header:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .dropdown-header.open .dropdown-arrow { transform: rotate(90deg); }
+        .dropdown-arrow { font-size: 0.75rem; transition: transform 0.3s ease; }
+        .dropdown-menu { padding-left: 34px; margin-top: 4px; display: none; }
+        .dropdown-menu.show { display: block; }
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.813rem;
+        }
+        .dropdown-link i { width: 20px; font-size: 0.875rem; }
+        .dropdown-link:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .dropdown-link.active { background: var(--active-bg); color: var(--primary-light); }
+        .badge-count { background: rgba(67, 97, 238, 0.15); color: var(--primary-light); font-size: 0.625rem; padding: 2px 6px; border-radius: 20px; margin-left: auto; }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 24px 32px;
+            transition: all 0.3s ease;
+            width: calc(100% - 280px);
+            max-width: calc(100% - 280px);
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title h1 { font-size: 1.5rem; font-weight: 700; }
+        .page-title p { font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px; }
+
+        .admin-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px;
+            cursor: pointer;
+        }
+        .theme-toggle i { font-size: 0.875rem; color: var(--text-secondary); }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+
+        .notification-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        .notification-btn:hover { border-color: var(--primary); }
+        .notification-dot { position: absolute; top: 8px; right: 10px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; animation: pulse 2s infinite; }
+
+        .admin-info { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .admin-name { font-size: 0.875rem; font-weight: 600; }
+        .admin-role { font-size: 0.7rem; color: var(--text-secondary); }
+
+        /* ========== BOTÃO ADICIONAR ========== */
+        .btn-add-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.05); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+
+        /* ========== FILTROS ========== */
+        .filters-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: flex-end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* ========== TABELA ========== */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .table-header h3 { font-size: 1.125rem; font-weight: 600; }
+        .table-stats { font-size: 0.875rem; color: var(--text-secondary); }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        .data-table th {
+            text-align: left;
+            padding: 14px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table td {
+            padding: 14px 12px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table tr:hover td { background: var(--hover-bg); }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; min-width: 160px; }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        .user-info h4 { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+        .user-info p { font-size: 0.7rem; color: var(--text-secondary); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-premium { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+        .badge-free { background: rgba(76, 201, 240, 0.2); color: var(--info); }
+        .badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-expired { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+        .action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .action-btn.success:hover { border-color: var(--success); color: var(--success); }
+        .action-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            padding: 6px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .page-btn:hover, .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* ========== MODAIS ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--bg-darker);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--bg-darker);
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            position: sticky;
+            bottom: 0;
+            background: var(--bg-darker);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .view-detail-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .view-label { width: 110px; color: var(--text-secondary); font-size: 0.8rem; }
+        .view-value { flex: 1; font-weight: 500; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2001;
+            animation: slideIn 0.3s ease;
+            font-size: 0.8rem;
+        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+
+        .menu-toggle { display: none; position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; padding-top: 80px; width: 100%; max-width: 100%; }
+            .menu-toggle { display: block; }
+            .filters-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .main-content { padding: 80px 16px 24px; }
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            .admin-actions { width: 100%; justify-content: space-between; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .filter-actions { flex-direction: column; width: 100%; }
+            .filter-actions .btn { width: 100%; justify-content: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-wrapper">
+    <!-- SIDEBAR -->
+     <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="../../assets/logo (2).png" alt="FAU PREP" class="logo">
+                    <div><span class="logo-badge">Admin</span></div>
+                </div>
+            </div>
+            <div class="stats-mini">
+                <div class="stat-item"><span class="stat-label">Total Alunos</span><span class="stat-value">1.247</span>
+                </div>
+                <div class="stat-item"><span class="stat-label">Premium Ativos</span><span
+                        class="stat-value premium">342</span></div>
+                <div class="stat-item"><span class="stat-label">Receita Mês</span><span class="stat-value">1.710.000
+                        Kz</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section"><a href="../home.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Dashboard</span></a></div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Utilizadores</div>
+                    <a href="lista.html" class="nav-link active"><i
+                            class="fas fa-users"></i><span>Utilizadores</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Assinaturas</div>
+                    <a href="../assinaturas/planos.html" class="nav-link"><i
+                            class="fas fa-tags"></i><span>Planos</span></a>
+                    <a href="../assinaturas/assinatura.html" class="nav-link"><i
+                            class="fas fa-list-alt"></i><span>Assinaturas Ativas</span></a>
+                    <a href="../assinaturas/renovacoes.html" class="nav-link"><i
+                            class="fas fa-sync-alt"></i><span>Renovações</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Pagamentos</div>
+                    <a href="../pagamentos/transacoes.html" class="nav-link"><i
+                            class="fas fa-exchange-alt"></i><span>Transações</span></a>
+                    <a href="../pagamentos/pendentes.html" class="nav-link"><i
+                            class="fas fa-clock"></i><span>Pendentes</span></a>
+                    <a href="../pagamentos/inadimplentes.html" class="nav-link"><i
+                            class="fas fa-exclamation-triangle"></i><span>Inadimplentes</span></a>
+                    <a href="../pagamentos/financas.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Finanças</span></a>
+                    <a href="../pagamentos/saidas.html" class="nav-link"><i
+                            class="fas fa-arrow-up"></i><span>Saídas</span></a>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Conteúdo</div>
+                    <a href="../conteudos/provas.html" class="nav-link"><i
+                            class="fas fa-file-alt"></i><span>Provas</span></a>
+                    <a href="../conteudos/simulados.html" class="nav-link"><i
+                            class="fas fa-clipboard-list"></i><span>Simulados</span></a>
+                    <a href="../conteudos/resumo.html" class="nav-link"><i
+                            class="fas fa-book-open"></i><span>Resumos</span></a>
+                     <a href="../conteudos/instituicoes.html" class="nav-link"><i
+                            class="fas fa-university"></i><span>Instituições</span></a> 
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Sistema</div>
+                    <a href="../sistema/relatorio.html" class="nav-link"><i
+                            class="fas fa-chart-bar"></i><span>Relatórios</span></a>
+                    <a href="../sistema/configuracoes.html" class="nav-link"><i
+                            class="fas fa-cog"></i><span>Configurações</span></a>
+                    <a href="../admins/admins.html" class="nav-link"><i
+                            class="fas fa-user-shield"></i><span>Administradores</span></a>
+                    <a href="../logout.html" class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Sair</span></a>
+                </div>
+            </nav>
+        </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+
+        <div class="top-bar">
+            <div class="page-title">
+                <h1><i class="fas fa-users"></i> Gestão de Utilizadores</h1>
+                <p>Cadastre, edite, visualize e gerencie todos os alunos da plataforma</p>
+            </div>
+            <div class="admin-actions">
+                <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+                <div class="notification-btn"><i class="fas fa-bell"></i><div class="notification-dot"></div></div>
+                <div class="admin-info"><div class="admin-avatar">AD</div><div><div class="admin-name">Administrador</div><div class="admin-role">Super Admin</div></div></div>
+            </div>
+        </div>
+
+        <!-- BOTÃO ADICIONAR -->
+        <div class="btn-add-container">
+            <button class="btn btn-primary" id="addUserBtn"><i class="fas fa-plus"></i> Novo Aluno</button>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-card">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i> Buscar</label>
+                    <input type="text" id="searchInput" placeholder="Nome, email ou telefone...">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-tag"></i> Plano</label>
+                    <select id="planoFilter">
+                        <option value="todos">Todos os planos</option>
+                        <option value="gratis">Grátis</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-circle"></i> Status</label>
+                    <select id="statusFilter">
+                        <option value="todos">Todos</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="expirado">Expirado</option>
+                        <option value="pendente">Pendente</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Filtrar</button>
+                    <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA -->
+        <div class="table-card">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> Lista de Alunos</h3>
+                <div class="table-stats">Total: <span id="totalCount">0</span> alunos</div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Utilizador</th><th>Contacto</th><th>Plano</th><th>Status</th><th>Expiração</th><th>Último Acesso</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL ADICIONAR/EDITAR UTILIZADOR -->
+<div class="modal" id="userModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle"><i class="fas fa-plus"></i> Adicionar Aluno</h3>
+            <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label>Nome completo *</label>
+                    <input type="text" id="nome" placeholder="Nome do aluno" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mail *</label>
+                    <input type="email" id="email" placeholder="email@exemplo.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="text" id="telefone" placeholder="+244 900 000 000">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Nascimento</label>
+                        <input type="date" id="dataNascimento">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Plano *</label>
+                        <select id="plano" required>
+                            <option value="gratis">Grátis</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="status" required>
+                            <option value="ativo">Ativo</option>
+                            <option value="expirado">Expirado</option>
+                            <option value="pendente">Pendente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="senhaGroup">
+                    <label>Senha *</label>
+                    <input type="password" id="senha" placeholder="Mínimo 6 caracteres">
+                    <small style="color: var(--text-muted);">Preencha apenas para novo usuário ou para alterar senha</small>
+                </div>
+                <div class="form-group">
+                    <label>Curso de Interesse</label>
+                    <input type="text" id="curso" placeholder="Ex: Medicina, Engenharia...">
+                </div>
+                <div class="form-group">
+                    <label>Cidade</label>
+                    <input type="text" id="cidade" placeholder="Ex: Luanda, Benguela...">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelModalBtn">Cancelar</button>
+            <button class="btn btn-primary" id="saveUserBtn">Salvar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL VISUALIZAR UTILIZADOR -->
+<div class="modal" id="viewModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-eye"></i> Detalhes do Aluno</h3>
+            <button class="modal-close" id="closeViewModal">&times;</button>
+        </div>
+        <div class="modal-body" id="viewBody"></div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="closeViewBtn">Fechar</button>
+            <button class="btn btn-primary" id="editFromViewBtn">Editar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL BLOQUEAR -->
+<div class="modal" id="blockModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-lock"></i> Bloquear Utilizador</h3>
+            <button class="modal-close" id="closeBlockModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Tem certeza que deseja <strong>bloquear</strong> o acesso do utilizador <span id="blockUserName"></span>?</p>
+            <p style="color: var(--warning); margin-top: 12px;">O utilizador perderá acesso a conteúdos premium até regularização.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelBlockBtn">Cancelar</button>
+            <button class="btn btn-danger" id="confirmBlockBtn">Bloquear</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EXCLUIR -->
+<div class="modal" id="deleteModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-trash-alt"></i> Confirmar Exclusão</h3>
+            <button class="modal-close" id="closeDeleteModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Tem certeza que deseja <strong>excluir permanentemente</strong> o utilizador <span id="deleteUserName"></span>?</p>
+            <p style="color: var(--danger); margin-top: 12px;">Esta ação não pode ser desfeita. Todos os dados serão removidos.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelDeleteBtn">Cancelar</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn">Excluir</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== DADOS MOCKADOS ==========
+    let usuarios = [
+        { id: 1, nome: "Ana Carolina Santos", email: "ana.santos@email.com", telefone: "+244 923 456 789", plano: "premium", status: "ativo", dataExpiracao: "2026-12-15", ultimoAcesso: "2026-06-15", avatar: "AS", dataNascimento: "2000-03-15", curso: "Medicina", cidade: "Luanda" },
+        { id: 2, nome: "Bruno Miguel Costa", email: "bruno.costa@email.com", telefone: "+244 912 345 678", plano: "premium", status: "ativo", dataExpiracao: "2026-11-20", ultimoAcesso: "2026-06-14", avatar: "BC", dataNascimento: "2001-07-22", curso: "Engenharia", cidade: "Luanda" },
+        { id: 3, nome: "Carla Fernanda Lima", email: "carla.lima@email.com", telefone: "+244 934 567 890", plano: "gratis", status: "ativo", dataExpiracao: null, ultimoAcesso: "2026-06-13", avatar: "CL", dataNascimento: "1999-11-10", curso: "Direito", cidade: "Benguela" },
+        { id: 4, nome: "Daniel Oliveira", email: "daniel.oliveira@email.com", telefone: "+244 945 678 901", plano: "premium", status: "expirado", dataExpiracao: "2026-05-10", ultimoAcesso: "2026-05-09", avatar: "DO", dataNascimento: "2000-02-05", curso: "Economia", cidade: "Huíla" },
+        { id: 5, nome: "Elisa Mendes", email: "elisa.mendes@email.com", telefone: "+244 956 789 012", plano: "gratis", status: "ativo", dataExpiracao: null, ultimoAcesso: "2026-06-12", avatar: "EM", dataNascimento: "2001-09-30", curso: "Psicologia", cidade: "Luanda" }
+    ];
+
+    let filteredUsuarios = [...usuarios];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let currentUserId = null;
+    let currentViewId = null;
+
+    function getPlanBadge(plano) {
+        if (plano === 'premium') return '<span class="badge badge-premium"><i class="fas fa-crown"></i> Premium</span>';
+        return '<span class="badge badge-free"><i class="fas fa-gift"></i> Grátis</span>';
+    }
+
+    function getStatusBadge(status) {
+        if (status === 'ativo') return '<span class="badge badge-active"><i class="fas fa-check-circle"></i> Ativo</span>';
+        if (status === 'expirado') return '<span class="badge badge-expired"><i class="fas fa-clock"></i> Expirado</span>';
+        return '<span class="badge badge-pending"><i class="fas fa-hourglass-half"></i> Pendente</span>';
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '—';
+        return new Date(dateStr).toLocaleDateString('pt-AO');
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filteredUsuarios.slice(start, start + itemsPerPage);
+        
+        if (paginated.length === 0) {
+            tbody.innerHTML = `<td><td colspan="7" style="text-align:center;padding:40px;"><i class="fas fa-search" style="font-size:40px; color: var(--text-muted);"></i><p style="margin-top:12px;">Nenhum utilizador encontrado</p></td></tr>`;
+            document.getElementById('totalCount').innerText = filteredUsuarios.length;
+            renderPagination();
+            return;
+        }
+        
+        tbody.innerHTML = paginated.map(user => `
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="user-avatar">${user.avatar}</div>
+                        <div class="user-info">
+                            <h4>${user.nome}</h4>
+                            <p>${user.email}</p>
+                        </div>
+                    </div>
+                </td>
+                <td>${user.telefone}</td>
+                <td>${getPlanBadge(user.plano)}</td>
+                <td>${getStatusBadge(user.status)}</td>
+                <td style="color: ${user.dataExpiracao && new Date(user.dataExpiracao) < new Date() ? 'var(--danger)' : 'var(--text-secondary)'}">${formatDate(user.dataExpiracao)}</td>
+                <td>${formatDate(user.ultimoAcesso)}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="viewUser(${user.id})" title="Visualizar"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="editUser(${user.id})" title="Editar"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn success" onclick="openBlockModal(${user.id})" title="Bloquear"><i class="fas fa-lock"></i></button>
+                        <button class="action-btn danger" onclick="openDeleteModal(${user.id})" title="Excluir"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+        
+        document.getElementById('totalCount').innerText = filteredUsuarios.length;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredUsuarios.length / itemsPerPage);
+        if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+        let html = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage-1 && i <= currentPage+1))
+                html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+            else if (i === currentPage-2 || i === currentPage+2) html += `<span style="padding:0 6px;">...</span>`;
+        }
+        html += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}><i class="fas fa-chevron-right"></i></button>`;
+        document.getElementById('pagination').innerHTML = html;
+    }
+
+    function changePage(page) { const total = Math.ceil(filteredUsuarios.length / itemsPerPage); if(page<1||page>total) return; currentPage=page; renderTable(); }
+
+    function filterUsuarios() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const plano = document.getElementById('planoFilter').value;
+        const status = document.getElementById('statusFilter').value;
+        
+        filteredUsuarios = usuarios.filter(u => {
+            const matchSearch = u.nome.toLowerCase().includes(search) || u.email.toLowerCase().includes(search) || u.telefone.includes(search);
+            const matchPlano = plano === 'todos' || u.plano === plano;
+            const matchStatus = status === 'todos' || u.status === status;
+            return matchSearch && matchPlano && matchStatus;
+        });
+        currentPage = 1;
+        renderTable();
+    }
+
+    function showToast(msg, type) { 
+        const t = document.createElement('div'); 
+        t.className = `toast ${type}`; 
+        t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}"></i><span>${msg}</span>`; 
+        document.body.appendChild(t); 
+        setTimeout(() => t.remove(), 3000); 
+    }
+
+    // ========== ADICIONAR ==========
+    function openAddModal() {
+        document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus"></i> Adicionar Aluno';
+        document.getElementById('userForm').reset();
+        document.getElementById('userId').value = '';
+        document.getElementById('senhaGroup').style.display = 'block';
+        document.getElementById('senha').required = true;
+        document.getElementById('userModal').classList.add('active');
+    }
+
+    // ========== EDITAR ==========
+    function editUser(id) {
+        const user = usuarios.find(u => u.id === id);
+        if (!user) return;
+        
+        document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Aluno';
+        document.getElementById('userId').value = user.id;
+        document.getElementById('nome').value = user.nome;
+        document.getElementById('email').value = user.email;
+        document.getElementById('telefone').value = user.telefone || '';
+        document.getElementById('dataNascimento').value = user.dataNascimento || '';
+        document.getElementById('plano').value = user.plano;
+        document.getElementById('status').value = user.status;
+        document.getElementById('curso').value = user.curso || '';
+        document.getElementById('cidade').value = user.cidade || '';
+        document.getElementById('senhaGroup').style.display = 'none';
+        document.getElementById('senha').required = false;
+        document.getElementById('userModal').classList.add('active');
+    }
+
+    // ========== SALVAR ==========
+    function saveUser() {
+        const id = document.getElementById('userId').value;
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        const telefone = document.getElementById('telefone').value;
+        const dataNascimento = document.getElementById('dataNascimento').value;
+        const plano = document.getElementById('plano').value;
+        const status = document.getElementById('status').value;
+        const curso = document.getElementById('curso').value;
+        const cidade = document.getElementById('cidade').value;
+        const senha = document.getElementById('senha').value;
+        
+        if (!nome || !email) {
+            showToast('Preencha os campos obrigatórios!', 'error');
+            return;
+        }
+        
+        if (!id && (!senha || senha.length < 6)) {
+            showToast('A senha deve ter no mínimo 6 caracteres!', 'error');
+            return;
+        }
+        
+        if (id) {
+            const index = usuarios.findIndex(u => u.id === parseInt(id));
+            if (index !== -1) {
+                usuarios[index] = { 
+                    ...usuarios[index], 
+                    nome, email, telefone, dataNascimento, plano, status, curso, cidade,
+                    avatar: nome.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2)
+                };
+                showToast('Utilizador atualizado com sucesso!', 'success');
+            }
+        } else {
+            const newId = Math.max(...usuarios.map(u => u.id), 0) + 1;
+            const avatar = nome.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            usuarios.push({
+                id: newId, nome, email, telefone, dataNascimento, plano, status, curso, cidade,
+                avatar: avatar, ultimoAcesso: new Date().toLocaleDateString('pt-AO'), dataExpiracao: null
+            });
+            showToast('Utilizador adicionado com sucesso!', 'success');
+        }
+        
+        filteredUsuarios = [...usuarios];
+        renderTable();
+        document.getElementById('userModal').classList.remove('active');
+    }
+
+    // ========== VISUALIZAR ==========
+    function viewUser(id) {
+        const user = usuarios.find(u => u.id === id);
+        if (!user) return;
+        currentViewId = id;
+        
+        document.getElementById('viewBody').innerHTML = `
+            <div class="view-detail-row"><div class="view-label">ID:</div><div class="view-value">${user.id}</div></div>
+            <div class="view-detail-row"><div class="view-label">Nome:</div><div class="view-value">${user.nome}</div></div>
+            <div class="view-detail-row"><div class="view-label">E-mail:</div><div class="view-value">${user.email}</div></div>
+            <div class="view-detail-row"><div class="view-label">Telefone:</div><div class="view-value">${user.telefone || '—'}</div></div>
+            <div class="view-detail-row"><div class="view-label">Data Nasc.:</div><div class="view-value">${formatDate(user.dataNascimento)}</div></div>
+            <div class="view-detail-row"><div class="view-label">Plano:</div><div class="view-value">${getPlanBadge(user.plano)}</div></div>
+            <div class="view-detail-row"><div class="view-label">Status:</div><div class="view-value">${getStatusBadge(user.status)}</div></div>
+            <div class="view-detail-row"><div class="view-label">Curso Interesse:</div><div class="view-value">${user.curso || '—'}</div></div>
+            <div class="view-detail-row"><div class="view-label">Cidade:</div><div class="view-value">${user.cidade || '—'}</div></div>
+            <div class="view-detail-row"><div class="view-label">Expiração:</div><div class="view-value">${formatDate(user.dataExpiracao)}</div></div>
+            <div class="view-detail-row"><div class="view-label">Último Acesso:</div><div class="view-value">${formatDate(user.ultimoAcesso)}</div></div>
+        `;
+        document.getElementById('viewModal').classList.add('active');
+    }
+
+    // ========== BLOQUEAR ==========
+    let currentBlockUserId = null;
+    function openBlockModal(id) {
+        const user = usuarios.find(u => u.id === id);
+        if (user) {
+            currentBlockUserId = id;
+            document.getElementById('blockUserName').innerText = user.nome;
+            document.getElementById('blockModal').classList.add('active');
+        }
+    }
+    function confirmBlock() {
+        const idx = usuarios.findIndex(u => u.id === currentBlockUserId);
+        if (idx !== -1) {
+            usuarios[idx].status = 'expirado';
+            filteredUsuarios = [...usuarios];
+            renderTable();
+            showToast('Utilizador bloqueado com sucesso!', 'success');
+        }
+        document.getElementById('blockModal').classList.remove('active');
+    }
+
+    // ========== EXCLUIR ==========
+    let currentDeleteUserId = null;
+    function openDeleteModal(id) {
+        const user = usuarios.find(u => u.id === id);
+        if (user) {
+            currentDeleteUserId = id;
+            document.getElementById('deleteUserName').innerText = user.nome;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+    }
+    function confirmDelete() {
+        usuarios = usuarios.filter(u => u.id !== currentDeleteUserId);
+        filteredUsuarios = [...usuarios];
+        currentPage = 1;
+        renderTable();
+        showToast('Utilizador excluído com sucesso!', 'success');
+        document.getElementById('deleteModal').classList.remove('active');
+    }
+
+    // Eventos
+    document.getElementById('addUserBtn').addEventListener('click', openAddModal);
+    document.getElementById('searchBtn').addEventListener('click', filterUsuarios);
+    document.getElementById('resetBtn').addEventListener('click', () => { 
+        document.getElementById('searchInput').value = ''; 
+        document.getElementById('planoFilter').value = 'todos'; 
+        document.getElementById('statusFilter').value = 'todos'; 
+        filterUsuarios(); 
+    });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('userModal').classList.remove('active'));
+    document.getElementById('cancelModalBtn').addEventListener('click', () => document.getElementById('userModal').classList.remove('active'));
+    document.getElementById('saveUserBtn').addEventListener('click', saveUser);
+    document.getElementById('closeViewModal').addEventListener('click', () => document.getElementById('viewModal').classList.remove('active'));
+    document.getElementById('closeViewBtn').addEventListener('click', () => document.getElementById('viewModal').classList.remove('active'));
+    document.getElementById('editFromViewBtn').addEventListener('click', () => {
+        document.getElementById('viewModal').classList.remove('active');
+        if (currentViewId) editUser(currentViewId);
+    });
+    document.getElementById('confirmBlockBtn').addEventListener('click', confirmBlock);
+    document.getElementById('cancelBlockBtn').addEventListener('click', () => document.getElementById('blockModal').classList.remove('active'));
+    document.getElementById('closeBlockModal').addEventListener('click', () => document.getElementById('blockModal').classList.remove('active'));
+    document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDelete);
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => document.getElementById('deleteModal').classList.remove('active'));
+    document.getElementById('closeDeleteModal').addEventListener('click', () => document.getElementById('deleteModal').classList.remove('active'));
+
+    // ========== TEMA DARK/LIGHT ==========
+    function initTheme() { const saved = localStorage.getItem('admin_theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('admin_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    // ========== DROPDOWN MENU ==========
+    document.querySelectorAll('.dropdown-header').forEach(header => {
+        header.addEventListener('click', function(e) { 
+            e.stopPropagation(); 
+            const menu = document.querySelector(`.dropdown-menu[data-menu="${this.getAttribute('data-dropdown')}"]`); 
+            this.classList.toggle('open'); 
+            menu.classList.toggle('show'); 
+        });
+    });
+
+    // ========== MENU MOBILE ==========
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (menuToggle) menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+    window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebar.classList.remove('active'); });
+
+    renderTable();
+</script>
+</body>
+</html>

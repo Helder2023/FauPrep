@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Assinaturas Ativas - FAU PREP Admin">
+    <title>Admin | Assinaturas Ativas - FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        /* ========== VARIÁVEIS ========== */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --active-bg: rgba(67, 97, 238, 0.12);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+            --active-bg: rgba(67, 97, 238, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== SIDEBAR ========== */
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: var(--bg-darker);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: var(--border); }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        .sidebar-header { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .sidebar-header .logo { height: 42px; width: auto; }
+        .logo-text { font-weight: 700; font-size: 1.125rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-badge { font-size: 0.625rem; background: rgba(67, 97, 238, 0.15); padding: 2px 8px; border-radius: 20px; color: var(--primary-light); }
+
+        .stats-mini {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 16px 24px;
+            border: 1px solid var(--border);
+        }
+        .stat-item { display: flex; justify-content: space-between; margin-bottom: 12px; }
+        .stat-label { font-size: 0.75rem; color: var(--text-secondary); }
+        .stat-value { font-weight: 600; font-size: 0.875rem; }
+        .stat-value.premium { color: var(--warning); }
+
+        .sidebar-nav { padding: 0 12px 24px; }
+        .nav-section { margin-bottom: 8px; }
+        .nav-section-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--text-muted); padding: 12px 12px 8px; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .nav-link i { width: 22px; font-size: 1.125rem; }
+        .nav-link span { font-size: 0.875rem; font-weight: 500; }
+        .nav-link:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .nav-link.active { background: var(--active-bg); color: var(--primary-light); border-left: 3px solid var(--primary); }
+        .nav-divider { height: 1px; background: var(--border); margin: 16px 12px; }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 24px 32px;
+            transition: all 0.3s ease;
+            width: calc(100% - 280px);
+            max-width: calc(100% - 280px);
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title h1 { font-size: 1.5rem; font-weight: 700; }
+        .page-title p { font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px; }
+
+        .admin-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px;
+            cursor: pointer;
+        }
+        .theme-toggle i { font-size: 0.875rem; color: var(--text-secondary); }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+
+        .notification-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        .notification-btn:hover { border-color: var(--primary); }
+        .notification-dot { position: absolute; top: 8px; right: 10px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; animation: pulse 2s infinite; }
+
+        .admin-info { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .admin-name { font-size: 0.875rem; font-weight: 600; }
+        .admin-role { font-size: 0.7rem; color: var(--text-secondary); }
+
+        /* ========== STATS CARDS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .stat-card-icon { font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+        .stat-card-value { font-size: 1.75rem; font-weight: 700; }
+        .stat-card-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+        .stat-trend { font-size: 0.7rem; margin-top: 8px; color: var(--success); }
+
+        /* ========== FILTROS ========== */
+        .filters-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            align-items: flex-end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .filter-group label i {
+            margin-right: 4px;
+        }
+        .filter-group input, 
+        .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+        .filter-group input:focus, 
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .filter-group input::placeholder {
+            color: var(--text-muted);
+        }
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .filter-actions .btn {
+            white-space: nowrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.1); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+
+        /* ========== TABELA RESPONSIVA ========== */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .table-header h3 { font-size: 1.125rem; font-weight: 600; }
+        .table-stats { font-size: 0.875rem; color: var(--text-secondary); }
+
+        /* Scroll horizontal para tabela */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 14px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table td {
+            padding: 14px 12px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table tr:hover td { background: var(--hover-bg); }
+
+        /* Colunas com tamanhos fixos relativos */
+        .data-table th:first-child, .data-table td:first-child { padding-left: 20px; }
+        .data-table th:last-child, .data-table td:last-child { padding-right: 20px; }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; min-width: 160px; }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        .user-info h4 { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+        .user-info p { font-size: 0.7rem; color: var(--text-secondary); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-mensal { background: rgba(67, 97, 238, 0.2); color: var(--primary-light); }
+        .badge-semestral { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+        .badge-anual { background: linear-gradient(135deg, var(--success), #059669); color: white; }
+        .badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-expiring { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-expired { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        .action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .action-btn.success:hover { border-color: var(--success); color: var(--success); }
+        .action-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            padding: 6px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .page-btn:hover, .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Modais */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--bg-darker);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2001;
+            animation: slideIn 0.3s ease;
+            font-size: 0.875rem;
+        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+
+        .menu-toggle { display: none; position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 1200px) {
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { 
+                margin-left: 0; 
+                padding-top: 80px;
+                width: 100%;
+                max-width: 100%;
+            }
+            .menu-toggle { display: block; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 80px 16px 24px; }
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            .admin-actions { width: 100%; justify-content: space-between; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .table-header { flex-direction: column; align-items: flex-start; }
+            .filter-actions { flex-direction: column; width: 100%; }
+            .filter-actions .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="../../assets/logo (2).png" alt="FAU PREP" class="logo">
+                    <div><span class="logo-badge">Admin</span></div>
+                </div>
+            </div>
+            <div class="stats-mini">
+                <div class="stat-item"><span class="stat-label">Total Alunos</span><span class="stat-value">1.247</span>
+                </div>
+                <div class="stat-item"><span class="stat-label">Premium Ativos</span><span
+                        class="stat-value premium">342</span></div>
+                <div class="stat-item"><span class="stat-label">Receita Mês</span><span class="stat-value">1.710.000
+                        Kz</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section"><a href="../home.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Dashboard</span></a></div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Utilizadores</div>
+                    <a href="../usuarios/lista.html" class="nav-link"><i
+                            class="fas fa-users"></i><span>Utilizadores</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Assinaturas</div>
+                    <a href="planos.html" class="nav-link"><i
+                            class="fas fa-tags"></i><span>Planos</span></a>
+                    <a href="assinatura.html" class="nav-link active"><i
+                            class="fas fa-list-alt"></i><span>Assinaturas Ativas</span></a>
+                    <a href="renovacoes.html" class="nav-link"><i
+                            class="fas fa-sync-alt"></i><span>Renovações</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Pagamentos</div>
+                    <a href="../pagamentos/transacoes.html" class="nav-link"><i
+                            class="fas fa-exchange-alt"></i><span>Transações</span></a>
+                    <a href="../pagamentos/pendentes.html" class="nav-link"><i
+                            class="fas fa-clock"></i><span>Pendentes</span></a>
+                    <a href="../pagamentos/inadimplentes.html" class="nav-link"><i
+                            class="fas fa-exclamation-triangle"></i><span>Inadimplentes</span></a>
+                    <a href="../pagamentos/financas.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Finanças</span></a>
+                    <a href="../pagamentos/saidas.html" class="nav-link"><i
+                            class="fas fa-arrow-up"></i><span>Saídas</span></a>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Conteúdo</div>
+                    <a href="../conteudos/provas.html" class="nav-link"><i
+                            class="fas fa-file-alt"></i><span>Provas</span></a>
+                    <a href="../conteudos/simulados.html" class="nav-link"><i
+                            class="fas fa-clipboard-list"></i><span>Simulados</span></a>
+                    <a href="../conteudos/resumos.html" class="nav-link"><i
+                            class="fas fa-book-open"></i><span>Resumos</span></a>
+                             <a href="../conteudos/instituicoes.html" class="nav-link"><i
+                            class="fas fa-university"></i><span>Instituições</span></a> 
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Sistema</div>
+                    <a href="../sistema/relatorio.html" class="nav-link"><i
+                            class="fas fa-chart-bar"></i><span>Relatórios</span></a>
+                    <a href="../sistema/configuracoes.html" class="nav-link"><i
+                            class="fas fa-cog"></i><span>Configurações</span></a>
+                    <a href="../admins/admins.html" class="nav-link"><i
+                            class="fas fa-user-shield"></i><span>Administradores</span></a>
+                    <a href="../logout.html" class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Sair</span></a>
+                </div>
+            </nav>
+        </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+
+        <div class="top-bar">
+            <div class="page-title">
+                <h1><i class="fas fa-list-alt"></i> Assinaturas Ativas</h1>
+                <p>Gerencie todas as assinaturas premium ativas na plataforma</p>
+            </div>
+            <div class="admin-actions">
+                <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+                <div class="notification-btn"><i class="fas fa-bell"></i><div class="notification-dot"></div></div>
+                <div class="admin-info"><div class="admin-avatar">AD</div><div><div class="admin-name">Administrador</div><div class="admin-role">Super Admin</div></div></div>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-crown"></i></div>
+                <div class="stat-card-value" id="totalPremium">342</div>
+                <div class="stat-card-label">Total Premium Ativos</div>
+                <div class="stat-trend"><i class="fas fa-arrow-up"></i> +12 este mês</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-card-value" id="receitaMensal">342.000</div>
+                <div class="stat-card-label">Receita Mensal (Kz)</div>
+                <div class="stat-trend"><i class="fas fa-arrow-up"></i> +8%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-calendar-week"></i></div>
+                <div class="stat-card-value" id="renovacoesMes">45</div>
+                <div class="stat-card-label">Renovações este mês</div>
+                <div class="stat-trend"><i class="fas fa-arrow-up"></i> +5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-hourglass-half"></i></div>
+                <div class="stat-card-value" id="aExpirar">28</div>
+                <div class="stat-card-label">A expirar (próximos 30 dias)</div>
+                <div class="stat-trend" style="color: var(--warning);"><i class="fas fa-exclamation-triangle"></i> Atenção</div>
+            </div>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-card">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i> Buscar</label>
+                    <input type="text" id="searchInput" placeholder="Nome ou email...">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-tag"></i> Plano</label>
+                    <select id="planoFilter">
+                        <option value="todos">Todos os planos</option>
+                        <option value="mensal">Premium Mensal</option>
+                        <option value="semestral">Premium Semestral</option>
+                        <option value="anual">Premium Anual</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Status</label>
+                    <select id="statusFilter">
+                        <option value="todos">Todos</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="proximo">Próximo do vencimento</option>
+                        <option value="expirado">Expirado</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Filtrar</button>
+                    <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Limpar</button>
+                    <button class="btn btn-success" id="exportBtn"><i class="fas fa-download"></i> Exportar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA COM SCROLL HORIZONTAL -->
+        <div class="table-card">
+            <div class="table-header">
+                <h3><i class="fas fa-list-alt"></i> Lista de Assinaturas</h3>
+                <div class="table-stats">Total: <span id="totalCount">0</span> assinaturas</div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Contacto</th>
+                            <th>Plano</th>
+                            <th>Valor</th>
+                            <th>Início</th>
+                            <th>Expiração</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL CANCELAR ASSINATURA -->
+<div class="modal" id="cancelModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-ban"></i> Cancelar Assinatura</h3>
+            <button class="modal-close" id="closeCancelModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Tem certeza que deseja <strong>cancelar</strong> a assinatura de <span id="cancelUserName"></span>?</p>
+            <p style="color: var(--warning); margin-top: 12px;">O aluno perderá acesso a conteúdos premium imediatamente.</p>
+            <div class="form-group" style="margin-top: 16px;">
+                <label>Motivo do cancelamento</label>
+                <select id="cancelReason">
+                    <option value="pedido_aluno">Pedido do aluno</option>
+                    <option value="falta_pagamento">Falta de pagamento</option>
+                    <option value="violacao_termos">Violação dos termos</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelCancelBtn">Cancelar</button>
+            <button class="btn btn-danger" id="confirmCancelBtn">Confirmar Cancelamento</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RENOVAR MANUALMENTE -->
+<div class="modal" id="renewModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-sync-alt"></i> Renovar Assinatura</h3>
+            <button class="modal-close" id="closeRenewModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Deseja <strong>renovar</strong> a assinatura de <span id="renewUserName"></span>?</p>
+            <div class="form-group" style="margin-top: 16px;">
+                <label>Período de renovação</label>
+                <select id="renewPeriod">
+                    <option value="mensal">Mais 1 mês (500 Kz)</option>
+                    <option value="semestral">Mais 6 meses (1000 Kz)</option>
+                    <option value="anual">Mais 1 ano (1500 Kz)</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelRenewBtn">Cancelar</button>
+            <button class="btn btn-success" id="confirmRenewBtn">Confirmar Renovação</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== DADOS MOCKADOS ==========
+    let assinaturas = [
+        { id: 1, aluno: "Ana Carolina Santos", email: "ana.santos@email.com", telefone: "+244 923 456 789", plano: "semestral", valor: 1000, inicio: "2026-01-15", expiracao: "2026-07-15", avatar: "AS" },
+        { id: 2, aluno: "Bruno Miguel Costa", email: "bruno.costa@email.com", telefone: "+244 912 345 678", plano: "mensal", valor: 500, inicio: "2026-05-20", expiracao: "2026-06-20", avatar: "BC" },
+        { id: 3, aluno: "Carla Fernanda Lima", email: "carla.lima@email.com", telefone: "+244 934 567 890", plano: "anual", valor: 1500, inicio: "2025-06-01", expiracao: "2026-06-01", avatar: "CL" },
+        { id: 4, aluno: "Daniel Oliveira", email: "daniel.oliveira@email.com", telefone: "+244 945 678 901", plano: "semestral", valor: 1000, inicio: "2025-12-10", expiracao: "2026-06-10", avatar: "DO" },
+        { id: 5, aluno: "Elisa Mendes", email: "elisa.mendes@email.com", telefone: "+244 956 789 012", plano: "mensal", valor: 500, inicio: "2026-05-01", expiracao: "2026-06-01", avatar: "EM" },
+        { id: 6, aluno: "Fábio Rodrigues", email: "fabio.rodrigues@email.com", telefone: "+244 967 890 123", plano: "semestral", valor: 1000, inicio: "2026-02-15", expiracao: "2026-08-15", avatar: "FR" },
+        { id: 7, aluno: "Gabriela Santos", email: "gabriela.santos@email.com", telefone: "+244 978 901 234", plano: "anual", valor: 1500, inicio: "2025-07-20", expiracao: "2026-07-20", avatar: "GS" },
+        { id: 8, aluno: "Henrique Alves", email: "henrique.alves@email.com", telefone: "+244 989 012 345", plano: "semestral", valor: 1000, inicio: "2026-03-10", expiracao: "2026-09-10", avatar: "HA" },
+        { id: 9, aluno: "Isabel Costa", email: "isabel.costa@email.com", telefone: "+244 923 456 001", plano: "mensal", valor: 500, inicio: "2026-05-25", expiracao: "2026-06-25", avatar: "IC" },
+        { id: 10, aluno: "João Pereira", email: "joao.pereira@email.com", telefone: "+244 923 456 002", plano: "anual", valor: 1500, inicio: "2026-01-10", expiracao: "2027-01-10", avatar: "JP" }
+    ];
+
+    let filteredAssinaturas = [...assinaturas];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let currentActionId = null;
+
+    function getPlanBadge(plano) {
+        const badges = {
+            'mensal': '<span class="badge badge-mensal"><i class="fas fa-calendar-month"></i> Mensal</span>',
+            'semestral': '<span class="badge badge-semestral"><i class="fas fa-calendar-half"></i> Semestral</span>',
+            'anual': '<span class="badge badge-anual"><i class="fas fa-calendar-year"></i> Anual</span>'
+        };
+        return badges[plano] || '<span class="badge">Desconhecido</span>';
+    }
+
+    function getStatusBadge(expiracao) {
+        const hoje = new Date();
+        const expDate = new Date(expiracao);
+        const diasRestantes = Math.ceil((expDate - hoje) / (1000 * 60 * 60 * 24));
+        if (diasRestantes < 0) return '<span class="badge badge-expired"><i class="fas fa-times-circle"></i> Expirado</span>';
+        if (diasRestantes <= 7) return `<span class="badge badge-expiring"><i class="fas fa-hourglass-half"></i> ${diasRestantes} dias</span>`;
+        return '<span class="badge badge-active"><i class="fas fa-check-circle"></i> Ativo</span>';
+    }
+
+    function formatDate(dateStr) { return new Date(dateStr).toLocaleDateString('pt-AO'); }
+
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filteredAssinaturas.slice(start, start + itemsPerPage);
+        
+        if (paginated.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;"><i class="fas fa-search" style="font-size:40px; color: var(--text-muted);"></i><p style="margin-top:12px;">Nenhuma assinatura encontrada</p></td></tr>`;
+            document.getElementById('totalCount').innerText = filteredAssinaturas.length;
+            renderPagination();
+            return;
+        }
+        
+        tbody.innerHTML = paginated.map(sub => {
+            const status = getStatusBadge(sub.expiracao);
+            const isExpiring = status.includes('dias') || status.includes('Expirado');
+            return `
+                <tr>
+                    <td><div class="user-cell"><div class="user-avatar">${sub.avatar}</div><div class="user-info"><h4>${sub.aluno}</h4><p>${sub.email}</p></div></div></td>
+                    <td>${sub.telefone}</td>
+                    <td>${getPlanBadge(sub.plano)}</td>
+                    <td>${sub.valor.toLocaleString()} Kz</td>
+                    <td>${formatDate(sub.inicio)}</td>
+                    <td style="${isExpiring ? 'color: var(--warning); font-weight: 600;' : ''}">${formatDate(sub.expiracao)}</td>
+                    <td>${status}</td>
+                    <td><div class="action-buttons">
+                        <button class="action-btn success" onclick="openRenewModal(${sub.id})" title="Renovar"><i class="fas fa-sync-alt"></i></button>
+                        <button class="action-btn danger" onclick="openCancelModal(${sub.id})" title="Cancelar"><i class="fas fa-ban"></i></button>
+                        <button class="action-btn" onclick="viewDetails(${sub.id})" title="Detalhes"><i class="fas fa-eye"></i></button>
+                    </div></td>
+                </tr>
+            `;
+        }).join('');
+        
+        document.getElementById('totalCount').innerText = filteredAssinaturas.length;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredAssinaturas.length / itemsPerPage);
+        if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+        let html = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage-1 && i <= currentPage+1))
+                html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+            else if (i === currentPage-2 || i === currentPage+2) html += `<span style="padding:0 6px;">...</span>`;
+        }
+        html += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}><i class="fas fa-chevron-right"></i></button>`;
+        document.getElementById('pagination').innerHTML = html;
+    }
+
+    function changePage(page) { const total = Math.ceil(filteredAssinaturas.length / itemsPerPage); if(page<1||page>total) return; currentPage=page; renderTable(); }
+
+    function filterAssinaturas() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const plano = document.getElementById('planoFilter').value;
+        const status = document.getElementById('statusFilter').value;
+        
+        filteredAssinaturas = assinaturas.filter(sub => {
+            const matchSearch = sub.aluno.toLowerCase().includes(search) || sub.email.toLowerCase().includes(search);
+            const matchPlano = plano === 'todos' || sub.plano === plano;
+            let matchStatus = true;
+            const hoje = new Date();
+            const expDate = new Date(sub.expiracao);
+            const diasRestantes = Math.ceil((expDate - hoje) / (1000 * 60 * 60 * 24));
+            
+            if (status === 'proximo') {
+                matchStatus = diasRestantes <= 7 && diasRestantes >= 0;
+            } else if (status === 'expirado') {
+                matchStatus = expDate < hoje;
+            } else if (status === 'ativo') {
+                matchStatus = expDate >= hoje;
+            }
+            return matchSearch && matchPlano && matchStatus;
+        });
+        currentPage = 1;
+        renderTable();
+        updateStats();
+    }
+
+    function showToast(msg, type) { 
+        const t = document.createElement('div'); 
+        t.className = `toast ${type}`; 
+        t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':type==='warning'?'fa-exclamation-triangle':'fa-info-circle'}"></i><span>${msg}</span>`; 
+        document.body.appendChild(t); 
+        setTimeout(() => t.remove(), 3000); 
+    }
+
+    function exportToCSV() {
+        const headers = ['Aluno', 'Email', 'Telefone', 'Plano', 'Valor', 'Data Início', 'Data Expiração', 'Status'];
+        const rows = filteredAssinaturas.map(sub => {
+            const hoje = new Date();
+            const expDate = new Date(sub.expiracao);
+            const status = expDate >= hoje ? 'Ativo' : (expDate < hoje ? 'Expirado' : 'Próximo');
+            return [
+                sub.aluno, sub.email, sub.telefone,
+                sub.plano === 'mensal' ? 'Premium Mensal' : (sub.plano === 'semestral' ? 'Premium Semestral' : 'Premium Anual'),
+                sub.valor, formatDate(sub.inicio), formatDate(sub.expiracao), status
+            ];
+        });
+        const csvContent = [headers, ...rows].map(row => row.join(',')).join('\n');
+        const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.setAttribute('download', `assinaturas_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Exportadas ${filteredAssinaturas.length} assinaturas!`, 'success');
+    }
+
+    function openCancelModal(id) { 
+        const sub = assinaturas.find(s => s.id === id); 
+        if(sub){ 
+            currentActionId = id; 
+            document.getElementById('cancelUserName').innerText = sub.aluno; 
+            document.getElementById('cancelModal').classList.add('active'); 
+        } 
+    }
+    
+    function confirmCancel() { 
+        const index = assinaturas.findIndex(s => s.id === currentActionId);
+        if(index !== -1){
+            assinaturas.splice(index, 1);
+            filteredAssinaturas = [...assinaturas];
+            renderTable();
+            updateStats();
+            showToast('Assinatura cancelada com sucesso!', 'success');
+        }
+        document.getElementById('cancelModal').classList.remove('active'); 
+    }
+
+    function openRenewModal(id) { 
+        const sub = assinaturas.find(s => s.id === id); 
+        if(sub){ 
+            currentActionId = id; 
+            document.getElementById('renewUserName').innerText = sub.aluno; 
+            document.getElementById('renewModal').classList.add('active'); 
+        } 
+    }
+    
+    function confirmRenew() { 
+        const period = document.getElementById('renewPeriod').value;
+        const periods = { 'mensal': 30, 'semestral': 180, 'anual': 365 };
+        const prices = { 'mensal': 500, 'semestral': 1000, 'anual': 1500 };
+        const planNames = { 'mensal': 'mensal', 'semestral': 'semestral', 'anual': 'anual' };
+        
+        const index = assinaturas.findIndex(s => s.id === currentActionId);
+        if(index !== -1){
+            const novaData = new Date();
+            novaData.setDate(novaData.getDate() + periods[period]);
+            assinaturas[index].expiracao = novaData.toISOString().split('T')[0];
+            assinaturas[index].plano = planNames[period];
+            assinaturas[index].valor = prices[period];
+            filteredAssinaturas = [...assinaturas];
+            renderTable();
+            updateStats();
+            showToast(`Assinatura renovada! Nova expiração: ${novaData.toLocaleDateString('pt-AO')}`, 'success');
+        }
+        document.getElementById('renewModal').classList.remove('active');
+    }
+
+    function viewDetails(id) {
+        const sub = assinaturas.find(s => s.id === id);
+        if(sub){
+            showToast(`${sub.aluno}: Plano ${sub.plano}, Expira em ${formatDate(sub.expiracao)}`, 'info');
+        }
+    }
+
+    function updateStats() {
+        const hoje = new Date();
+        const ativos = assinaturas.filter(s => new Date(s.expiracao) >= hoje).length;
+        const aExpirar = assinaturas.filter(s => {
+            const diasRestantes = Math.ceil((new Date(s.expiracao) - hoje) / (1000 * 60 * 60 * 24));
+            return diasRestantes <= 30 && diasRestantes >= 0;
+        }).length;
+        const receitaTotal = assinaturas.reduce((sum, s) => sum + s.valor, 0);
+        const renovacoesMes = Math.floor(Math.random() * 50) + 30;
+        
+        document.getElementById('totalPremium').innerText = ativos;
+        document.getElementById('receitaMensal').innerText = receitaTotal.toLocaleString();
+        document.getElementById('renovacoesMes').innerText = renovacoesMes;
+        document.getElementById('aExpirar').innerText = aExpirar;
+    }
+
+    // Eventos
+    document.getElementById('searchBtn').addEventListener('click', filterAssinaturas);
+    document.getElementById('resetBtn').addEventListener('click', () => { 
+        document.getElementById('searchInput').value = ''; 
+        document.getElementById('planoFilter').value = 'todos'; 
+        document.getElementById('statusFilter').value = 'todos'; 
+        filterAssinaturas(); 
+    });
+    document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+    document.getElementById('confirmCancelBtn').addEventListener('click', confirmCancel);
+    document.getElementById('cancelCancelBtn').addEventListener('click', () => document.getElementById('cancelModal').classList.remove('active'));
+    document.getElementById('closeCancelModal').addEventListener('click', () => document.getElementById('cancelModal').classList.remove('active'));
+    document.getElementById('confirmRenewBtn').addEventListener('click', confirmRenew);
+    document.getElementById('cancelRenewBtn').addEventListener('click', () => document.getElementById('renewModal').classList.remove('active'));
+    document.getElementById('closeRenewModal').addEventListener('click', () => document.getElementById('renewModal').classList.remove('active'));
+
+    // ========== TEMA DARK/LIGHT ==========
+    function initTheme() { const saved = localStorage.getItem('admin_theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('admin_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    // ========== MENU MOBILE ==========
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (menuToggle) menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+    window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebar.classList.remove('active'); });
+
+    updateStats();
+    renderTable();
+</script>
+</body>
+</html>

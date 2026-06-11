@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Resumos FAU PREP - Material teórico organizado por disciplina">
+    <title>Resumos | FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-dark); font-family: 'Inter', sans-serif; color: var(--text-primary); transition: all 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* HEADER */
+        header { background: var(--bg-darker); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        header .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo img { height: 40px; width: auto; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--text-primary); cursor: pointer; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--primary); }
+        .user-menu { display: flex; align-items: center; gap: 20px; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+        .theme-toggle { background: var(--bg-card); border: 1px solid var(--border); border-radius: 40px; padding: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+        .menu-mobile { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px; flex-direction: column; gap: 16px; z-index: 999; }
+        .menu-mobile a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; }
+        .menu-mobile a.active { color: var(--primary); }
+
+        /* MAIN */
+        .main-content { max-width: 1400px; margin: 0 auto; padding: 24px; }
+        .page-title { margin-bottom: 28px; }
+        .page-title h1 { font-size: 1.75rem; font-weight: 700; }
+        .page-title p { color: var(--text-secondary); margin-top: 4px; }
+
+        /* FILTROS */
+        .filters-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 24px; }
+        .filters-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; }
+        .filter-group input, .filter-group select { width: 100%; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; }
+        .btn { padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); }
+
+        /* RESUMOS GRID */
+        .resumos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-bottom: 32px; }
+        .resumo-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: all 0.3s ease; cursor: pointer; position: relative; }
+        .resumo-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--neon-glow); }
+        .card-badge { position: absolute; top: 16px; right: 16px; padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; }
+        .card-badge.free { background: rgba(76, 201, 240, 0.2); color: var(--info); }
+        .card-badge.premium { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+        .card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .card-icon { width: 50px; height: 50px; background: rgba(67, 97, 238, 0.15); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+        .card-icon i { font-size: 24px; color: var(--primary); }
+        .card-header h3 { font-size: 1rem; font-weight: 600; }
+        .card-disciplina { font-size: 0.7rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .card-description { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 16px; line-height: 1.5; }
+        .card-meta { display: flex; gap: 16px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .card-meta span { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--text-muted); }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .card-footer .btn { padding: 8px 16px; font-size: 0.75rem; }
+
+        /* PAGINAÇÃO */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .page-btn { padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; }
+        .page-btn.active, .page-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* MODAL VISUALIZAÇÃO */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(20px); z-index: 2000; justify-content: center; align-items: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-darker); border: 1px solid var(--border); border-radius: 24px; max-width: 900px; width: 90%; max-height: 85vh; overflow-y: auto; animation: fadeInUp 0.3s ease; }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg-darker); }
+        .modal-header h3 { font-size: 1.2rem; }
+        .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary); }
+        .modal-body { padding: 24px; text-align: center; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; }
+
+        .preview-container { background: var(--bg-card); border-radius: 16px; padding: 20px; min-height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .preview-container iframe, .preview-container img { max-width: 100%; border-radius: 12px; }
+        .preview-placeholder { text-align: center; padding: 40px; }
+        .preview-placeholder i { font-size: 80px; color: var(--primary); margin-bottom: 20px; }
+
+        .toast { position: fixed; bottom: 30px; right: 30px; background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 10px; z-index: 2001; animation: slideIn 0.3s ease; font-size: 0.8rem; }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+
+        @media (max-width: 1024px) { .filters-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; }
+            .menu-mobile.active { display: flex; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .resumos-grid { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo"><a href="dashboard.html"><img src="../assets/logo (2).png" alt="FAU PREP"></a></div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            
+            <a href="home.html">Início</a>
+            <a href="simulados.html">Simulados</a>
+            <a href="provas.html">Provas</a>
+            <a href="resumos.html" class="active">Resumos</a>
+            <a href="progresso.html">Meu Progresso</a>
+            <a href="perfil.html">Perfil</a>
+                        <a href="upgrade.html">Premium</a>
+
+        </nav>
+        <div class="user-menu">
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+            <div class="user-avatar" id="userAvatar">ES</div>
+        </div>
+    </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+     <a href="home.html">Início</a>
+        <a href="simulados.html">Simulados</a>
+        <a href="provas.html" class="active">Provas</a>
+        <a href="resumos.html">Resumos</a>
+        <a href="progresso.html">Meu Progresso</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="upgrade.html">Premium</a>
+</div>
+
+<main class="main-content">
+    <div class="page-title"><h1><i class="fas fa-book-open"></i> Resumos Teóricos</h1><p>Material completo organizado por disciplina para facilitar seus estudos</p></div>
+
+    <div class="filters-card">
+        <div class="filters-grid">
+            <div class="filter-group"><label><i class="fas fa-search"></i> Buscar</label><input type="text" id="searchInput" placeholder="Título, disciplina..."></div>
+            <div class="filter-group"><label><i class="fas fa-tag"></i> Disciplina</label><select id="disciplinaFilter"><option value="todas">Todas</option><option value="Matemática">Matemática</option><option value="Português">Português</option><option value="Física">Física</option><option value="Química">Química</option><option value="Biologia">Biologia</option><option value="História">História</option><option value="Geografia">Geografia</option><option value="Inglês">Inglês</option></select></div>
+            <div class="filter-group"><label><i class="fas fa-chart-line"></i> Nível</label><select id="nivelFilter"><option value="todos">Todos</option><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select></div>
+            <div class="filter-group"><label><i class="fas fa-tag"></i> Tipo</label><select id="tipoFilter"><option value="todos">Todos</option><option value="gratis">Grátis</option><option value="premium">Premium</option></select></div>
+            <div class="filter-actions"><button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Filtrar</button><button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Limpar</button></div>
+        </div>
+    </div>
+
+    <div class="resumos-grid" id="resumosGrid"></div>
+    <div class="pagination" id="pagination"></div>
+</main>
+
+<!-- MODAL VISUALIZAR RESUMO -->
+<div class="modal" id="resumoModal">
+    <div class="modal-content">
+        <div class="modal-header"><h3 id="modalTitle">Resumo</h3><button class="modal-close" id="closeModal">&times;</button></div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer"><button class="btn btn-primary" id="downloadBtn"><i class="fas fa-download"></i> Baixar Resumo</button><button class="btn btn-outline" id="closeModalBtn">Fechar</button></div>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    let resumos = [
+        { id: 1, titulo: "Resumo de Matemática - Funções e Gráficos", disciplina: "Matemática", nivel: "intermediario", tipo: "gratis", paginas: 25, arquivo: "matematica_funcoes.pdf", formato: "pdf", tamanho: "2.5 MB", downloads: 2340, descricao: "Resumo completo sobre funções matemáticas, gráficos e análise de funções." },
+        { id: 2, titulo: "Resumo de Português - Gramática e Interpretação", disciplina: "Português", nivel: "iniciante", tipo: "gratis", paginas: 18, arquivo: "portugues_gramatica.pdf", formato: "pdf", tamanho: "1.8 MB", downloads: 1890, descricao: "Resumo de gramática e interpretação textual para o exame." },
+        { id: 3, titulo: "Resumo de Física - Mecânica Clássica", disciplina: "Física", nivel: "avancado", tipo: "premium", paginas: 32, arquivo: "fisica_mecanica.pdf", formato: "pdf", tamanho: "3.2 MB", downloads: 1234, descricao: "Resumo completo de mecânica clássica com fórmulas e exercícios." },
+        { id: 4, titulo: "Resumo de Química - Química Orgânica", disciplina: "Química", nivel: "intermediario", tipo: "premium", paginas: 28, arquivo: "quimica_organica.pdf", formato: "pdf", tamanho: "2.9 MB", downloads: 987, descricao: "Resumo de química orgânica com reações e compostos." },
+        { id: 5, titulo: "Resumo de Biologia - Genética", disciplina: "Biologia", nivel: "intermediario", tipo: "gratis", paginas: 22, arquivo: "biologia_genetica.pdf", formato: "pdf", tamanho: "2.1 MB", downloads: 1567, descricao: "Resumo de genética com conceitos fundamentais e leis de Mendel." },
+        { id: 6, titulo: "Resumo de História - História de Angola", disciplina: "História", nivel: "iniciante", tipo: "premium", paginas: 35, arquivo: "historia_angola.pdf", formato: "pdf", tamanho: "3.0 MB", downloads: 876, descricao: "Resumo completo da história de Angola desde a pré-colonização." },
+        { id: 7, titulo: "Resumo de Geografia - Climatologia", disciplina: "Geografia", nivel: "intermediario", tipo: "premium", paginas: 20, arquivo: "geografia_clima.pdf", formato: "pdf", tamanho: "1.9 MB", downloads: 654, descricao: "Resumo de climatologia com tipos de clima e fenômenos." },
+        { id: 8, titulo: "Resumo de Inglês - Tempos Verbais", disciplina: "Inglês", nivel: "iniciante", tipo: "gratis", paginas: 15, arquivo: "ingles_verbos.pdf", formato: "pdf", tamanho: "1.5 MB", downloads: 1123, descricao: "Resumo dos principais tempos verbais da língua inglesa." }
+    ];
+
+    let filteredResumos = [...resumos];
+    let currentPage = 1, itemsPerPage = 6;
+    let currentResumo = null;
+
+    function loadSession() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { currentUser = JSON.parse(saved); document.getElementById('userAvatar').innerText = currentUser.name.substring(0, 2).toUpperCase(); } }
+    loadSession();
+
+    function hasAccess(resumo) { return currentUser ? true : resumo.tipo === 'gratis'; }
+
+    function getNivelBadge(nivel) {
+        const niveis = { 'iniciante': '🌱 Iniciante', 'intermediario': '📘 Intermediário', 'avancado': '🎓 Avançado' };
+        return `<span style="margin-left:8px; font-size:0.65rem; background:${nivel === 'avancado' ? 'rgba(245,158,11,0.2)' : 'rgba(76,201,240,0.2)'}; padding:2px 8px; border-radius:20px; color:${nivel === 'avancado' ? 'var(--warning)' : 'var(--info)'};">${niveis[nivel] || nivel}</span>`;
+    }
+
+    function renderResumos() {
+        const grid = document.getElementById('resumosGrid');
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filteredResumos.slice(start, start + itemsPerPage);
+        if (paginated.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:40px;">Nenhum resumo encontrado</div>'; renderPagination(); return; }
+        grid.innerHTML = paginated.map(resumo => `<div class="resumo-card" onclick="openResumo(${resumo.id})"><div class="card-badge ${resumo.tipo === 'gratis' ? 'free' : 'premium'}">${resumo.tipo === 'gratis' ? '🎁 Grátis' : '👑 Premium'}</div><div class="card-header"><div class="card-icon"><i class="fas ${resumo.formato === 'pdf' ? 'fa-file-pdf' : 'fa-file-image'}"></i></div><div><h3>${resumo.titulo}${getNivelBadge(resumo.nivel)}</h3><div class="card-disciplina"><i class="fas fa-book"></i> ${resumo.disciplina} • ${resumo.paginas} páginas</div></div></div><p class="card-description">${resumo.descricao}</p><div class="card-meta"><span><i class="fas fa-file-pdf"></i> PDF ${resumo.tamanho}</span><span><i class="fas fa-download"></i> ${resumo.downloads} downloads</span></div><div class="card-footer">${hasAccess(resumo) ? `<button class="btn btn-primary"><i class="fas fa-eye"></i> Visualizar</button>` : `<button class="btn btn-outline"><i class="fas fa-lock"></i> Desbloquear Premium</button>`}</div></div>`).join('');
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredResumos.length / itemsPerPage);
+        const paginationDiv = document.getElementById('pagination');
+        if (totalPages <= 1) { paginationDiv.innerHTML = ''; return; }
+        let html = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i = 1; i <= totalPages; i++) html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+        html += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}><i class="fas fa-chevron-right"></i></button>`;
+        paginationDiv.innerHTML = html;
+    }
+
+    function changePage(page) { const total = Math.ceil(filteredResumos.length / itemsPerPage); if (page < 1 || page > total) return; currentPage = page; renderResumos(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function filterResumos() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const disciplina = document.getElementById('disciplinaFilter').value;
+        const nivel = document.getElementById('nivelFilter').value;
+        const tipo = document.getElementById('tipoFilter').value;
+        filteredResumos = resumos.filter(r => (search === '' || r.titulo.toLowerCase().includes(search) || r.disciplina.toLowerCase().includes(search)) && (disciplina === 'todas' || r.disciplina === disciplina) && (nivel === 'todos' || r.nivel === nivel) && (tipo === 'todos' || r.tipo === tipo));
+        currentPage = 1;
+        renderResumos();
+    }
+
+    function openResumo(id) {
+        const resumo = resumos.find(r => r.id === id);
+        if (!resumo) return;
+        if (!hasAccess(resumo)) { showToast('Faça login para aceder a este resumo!', 'error'); return; }
+        currentResumo = resumo;
+        const modal = document.getElementById('resumoModal');
+        document.getElementById('modalTitle').innerText = resumo.titulo;
+        document.getElementById('modalBody').innerHTML = `<div class="preview-container"><div class="preview-placeholder"><i class="fas ${resumo.formato === 'pdf' ? 'fa-file-pdf' : 'fa-file-image'}"></i><h3>${resumo.titulo}</h3><p>Arquivo: ${resumo.arquivo} (${resumo.tamanho}) - ${resumo.paginas} páginas</p><p style="margin-top:16px; color:var(--text-secondary);">Clique em "Baixar Resumo" para visualizar o documento completo.</p></div></div>`;
+        modal.classList.add('active');
+    }
+
+    function downloadResumo() {
+        if (currentResumo) { showToast(`Download de "${currentResumo.titulo}" iniciado!`, 'success'); currentResumo.downloads++; renderResumos(); }
+    }
+
+    function showToast(msg, type) { const t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}"></i><span>${msg}</span>`; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+
+    document.getElementById('searchBtn').addEventListener('click', filterResumos);
+    document.getElementById('resetBtn').addEventListener('click', () => { document.getElementById('searchInput').value = ''; document.getElementById('disciplinaFilter').value = 'todas'; document.getElementById('nivelFilter').value = 'todos'; document.getElementById('tipoFilter').value = 'todos'; filterResumos(); });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('resumoModal').classList.remove('active'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('resumoModal').classList.remove('active'));
+    document.getElementById('downloadBtn').addEventListener('click', downloadResumo);
+
+    function initTheme() { const saved = localStorage.getItem('theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuMobile = document.getElementById('menuMobile');
+    if (menuToggle) menuToggle.addEventListener('click', () => menuMobile.classList.toggle('active'));
+
+    filterResumos();
+</script>
+</body>
+</html>

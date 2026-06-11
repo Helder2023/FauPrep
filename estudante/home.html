@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Dashboard - FAU PREP">
+    <title>Início | FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-dark); font-family: 'Inter', sans-serif; color: var(--text-primary); transition: all 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* HEADER */
+        header { background: var(--bg-darker); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        header .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo img { height: 40px; width: auto; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--text-primary); cursor: pointer; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--primary); }
+        .user-menu { display: flex; align-items: center; gap: 20px; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+        .theme-toggle { background: var(--bg-card); border: 1px solid var(--border); border-radius: 40px; padding: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+        .menu-mobile { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px; flex-direction: column; gap: 16px; z-index: 999; }
+        .menu-mobile a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; }
+        .menu-mobile a.active { color: var(--primary); }
+
+        /* MAIN */
+        .main-content { max-width: 1400px; margin: 0 auto; padding: 24px; }
+        .welcome-section { margin-bottom: 32px; }
+        .welcome-section h1 { font-size: 1.75rem; font-weight: 700; }
+        .welcome-section p { color: var(--text-secondary); margin-top: 4px; }
+
+        /* STATS CARDS */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .stat-card-icon { font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+        .stat-card-value { font-size: 1.75rem; font-weight: 700; }
+        .stat-card-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+        .stat-trend { font-size: 0.7rem; margin-top: 8px; color: var(--success); }
+
+        /* CONTINUAR ESTUDOS */
+        .continue-card { background: linear-gradient(135deg, rgba(67, 97, 238, 0.15), rgba(114, 9, 183, 0.1)); border: 1px solid var(--border); border-radius: 24px; padding: 24px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .continue-info h3 { font-size: 1.25rem; margin-bottom: 8px; }
+        .continue-info p { color: var(--text-secondary); font-size: 0.875rem; }
+        .continue-progress { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .progress-circle { width: 80px; height: 80px; }
+        .progress-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .progress-circle circle { fill: none; stroke-width: 8; }
+        .progress-circle circle:first-child { stroke: var(--border); }
+        .progress-circle circle:last-child { stroke: url(#gradient); stroke-linecap: round; }
+        .progress-text { position: relative; margin-left: -80px; display: flex; align-items: center; justify-content: center; height: 80px; font-weight: 700; }
+
+        /* SECTION HEADER */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px; }
+        .section-header h2 { font-size: 1.25rem; font-weight: 600; }
+        .section-header h2 i { color: var(--primary); margin-right: 8px; }
+        .section-header a { color: var(--primary); text-decoration: none; font-size: 0.875rem; }
+
+        /* CARDS GRID */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .content-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: all 0.3s ease; cursor: pointer; }
+        .content-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--neon-glow); }
+        .card-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-bottom: 12px; }
+        .card-badge.free { background: rgba(76, 201, 240, 0.2); color: var(--info); }
+        .card-badge.premium { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+        .content-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .content-card p { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 12px; line-height: 1.5; }
+        .card-meta { display: flex; gap: 16px; font-size: 0.7rem; color: var(--text-muted); }
+        .card-meta span { display: flex; align-items: center; gap: 4px; }
+
+        .btn { padding: 8px 20px; border-radius: 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.05); }
+
+        @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; }
+            .menu-mobile.active { display: flex; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .continue-card { flex-direction: column; text-align: center; }
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo"><a href="dashboard.html"><img src="../assets/logo (2).png" alt="FAU PREP"></a></div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <a href="dashboard.html" class="active">Início</a>
+            <a href="simulados.html">Simulados</a>
+            <a href="provas.html">Provas</a>
+            <a href="resumos.html">Resumos</a>
+            <a href="progresso.html">Meu Progresso</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+        <div class="user-menu">
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+            <div class="user-avatar" id="userAvatar">ES</div>
+        </div>
+    </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+    <a href="dashboard.html" class="active">Início</a>
+    <a href="simulados.html">Simulados</a>
+    <a href="provas.html">Provas</a>
+    <a href="resumos.html">Resumos</a>
+    <a href="progresso.html">Meu Progresso</a>
+    <a href="perfil.html">Perfil</a>
+</div>
+
+<main class="main-content">
+    <div class="welcome-section">
+        <h1>Olá, <span id="userName">Estudante</span>! 👋</h1>
+        <p>Continue seus estudos e prepare-se para o exame de admissão da FAU</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-icon"><i class="fas fa-clipboard-list"></i></div><div class="stat-card-value" id="simuladosFeitos">12</div><div class="stat-card-label">Simulados Feitos</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> +3 este mês</div></div>
+        <div class="stat-card"><div class="stat-card-icon"><i class="fas fa-check-circle"></i></div><div class="stat-card-value" id="taxaAcerto">73<span style="font-size:1rem;">%</span></div><div class="stat-card-label">Taxa de Acerto</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> +5%</div></div>
+        <div class="stat-card"><div class="stat-card-icon"><i class="fas fa-clock"></i></div><div class="stat-card-value" id="horasEstudo">28</div><div class="stat-card-label">Horas de Estudo</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> +8h este mês</div></div>
+        <div class="stat-card"><div class="stat-card-icon"><i class="fas fa-trophy"></i></div><div class="stat-card-value" id="ranking">Top 15%</div><div class="stat-card-label">Ranking Geral</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> +5 posições</div></div>
+    </div>
+
+    <div class="continue-card">
+        <div class="continue-info"><h3>Continue de onde parou</h3><p>Você estava fazendo o simulado de Matemática</p></div>
+        <div class="continue-progress"><div class="progress-circle"><svg viewBox="0 0 100 100"><defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4361ee"/><stop offset="100%" stop-color="#7209b7"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="6"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#gradient)" stroke-width="6" stroke-dasharray="264" stroke-dashoffset="79" stroke-linecap="round"/></svg><div class="progress-text">70%</div></div><button class="btn btn-primary" onclick="window.location.href='simulados.html'"><i class="fas fa-play"></i> Continuar</button></div>
+    </div>
+
+    <div class="section-header"><h2><i class="fas fa-star"></i> Recomendados para Você</h2><a href="simulados.html">Ver todos <i class="fas fa-arrow-right"></i></a></div>
+    <div class="cards-grid" id="recomendadosGrid"></div>
+
+    <div class="section-header"><h2><i class="fas fa-clock"></i> Atividades Recentes</h2><a href="progresso.html">Ver histórico <i class="fas fa-arrow-right"></i></a></div>
+    <div class="cards-grid" id="atividadesGrid"></div>
+</main>
+
+<script>
+    let currentUser = null;
+
+    function loadSession() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { currentUser = JSON.parse(saved); document.getElementById('userName').innerText = currentUser.name.split(' ')[0]; document.getElementById('userAvatar').innerText = currentUser.name.substring(0, 2).toUpperCase(); } else { document.getElementById('userName').innerText = 'Visitante'; } }
+    loadSession();
+
+    const recomendados = [
+        { titulo: "Simulado Oficial FAU #1", descricao: "Simulado completo no padrão oficial do exame de admissão", tipo: "premium", questoes: 100, duracao: "4h", link: "simulados.html" },
+        { titulo: "Matemática - Funções e Gráficos", descricao: "Resumo completo sobre funções matemáticas", tipo: "gratis", paginas: 25, link: "resumos.html" },
+        { titulo: "Prova de Matemática 2024", descricao: "Prova completa do exame normal 2024", tipo: "gratis", downloads: 2340, link: "provas.html" }
+    ];
+
+    const atividades = [
+        { acao: "Simulado Concluído", detalhe: "Matemática - Nível Médio", nota: "78%", data: "Hoje, 14:30", status: "success", link: "simulados.html" },
+        { acao: "Prova Visualizada", detalhe: "Português 2024", data: "Ontem, 10:15", status: "success", link: "provas.html" },
+        { acao: "Resumo Baixado", detalhe: "Física - Mecânica", data: "12/06/2025", status: "success", link: "resumos.html" }
+    ];
+
+    function renderRecomendados() {
+        const grid = document.getElementById('recomendadosGrid');
+        grid.innerHTML = recomendados.map(r => `<div class="content-card" onclick="window.location.href='${r.link}'"><div class="card-badge ${r.tipo === 'gratis' ? 'free' : 'premium'}">${r.tipo === 'gratis' ? '🎁 Grátis' : '👑 Premium'}</div><h3>${r.titulo}</h3><p>${r.descricao}</p><div class="card-meta">${r.questoes ? `<span><i class="fas fa-question-circle"></i> ${r.questoes} questões</span><span><i class="fas fa-clock"></i> ${r.duracao}</span>` : r.paginas ? `<span><i class="fas fa-file-pdf"></i> ${r.paginas} páginas</span>` : `<span><i class="fas fa-download"></i> ${r.downloads} downloads</span>`}</div></div>`).join('');
+    }
+
+    function renderAtividades() {
+        const grid = document.getElementById('atividadesGrid');
+        grid.innerHTML = atividades.map(a => `<div class="content-card" onclick="window.location.href='${a.link}'"><div class="card-badge" style="background:rgba(16,185,129,0.2); color:var(--success);">✓ ${a.status === 'success' ? 'Concluído' : 'Pendente'}</div><h3>${a.acao}</h3><p>${a.detalhe}${a.nota ? `<span style="color:var(--primary); font-weight:600;"> - Nota: ${a.nota}</span>` : ''}</p><div class="card-meta"><span><i class="fas fa-calendar-alt"></i> ${a.data}</span></div></div>`).join('');
+    }
+
+    function initTheme() { const saved = localStorage.getItem('theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuMobile = document.getElementById('menuMobile');
+    if (menuToggle) menuToggle.addEventListener('click', () => menuMobile.classList.toggle('active'));
+
+    renderRecomendados();
+    renderAtividades();
+</script>
+</body>
+</html>

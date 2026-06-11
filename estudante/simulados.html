@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Simulados FAU PREP - Treine para o exame de admissão">
+    <title>Simulados | FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-dark); font-family: 'Inter', sans-serif; color: var(--text-primary); transition: all 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* HEADER */
+        header { background: var(--bg-darker); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        header .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo img { height: 40px; width: auto; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--text-primary); cursor: pointer; }
+        nav { display: flex; align-items: center; gap: 28px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--primary); }
+        .user-menu { display: flex; align-items: center; gap: 20px; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+        .theme-toggle { background: var(--bg-card); border: 1px solid var(--border); border-radius: 40px; padding: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+        .menu-mobile { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px; flex-direction: column; gap: 16px; z-index: 999; }
+        .menu-mobile a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; }
+        .menu-mobile a.active { color: var(--primary); }
+
+        /* MAIN */
+        .main-content { max-width: 1400px; margin: 0 auto; padding: 24px; }
+        .page-title { margin-bottom: 28px; }
+        .page-title h1 { font-size: 1.75rem; font-weight: 700; }
+        .page-title p { color: var(--text-secondary); margin-top: 4px; }
+
+        /* FILTROS */
+        .filters-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 24px; }
+        .filters-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; }
+        .filter-group input, .filter-group select { width: 100%; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; }
+        .btn { padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); }
+
+        /* SIMULADOS GRID */
+        .simulados-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-bottom: 32px; }
+        .simulado-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: all 0.3s ease; cursor: pointer; }
+        .simulado-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--neon-glow); }
+        .card-badge { position: absolute; top: 16px; right: 16px; background: rgba(245, 158, 11, 0.2); color: var(--warning); font-size: 0.65rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+        .card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .card-icon { width: 50px; height: 50px; background: rgba(67, 97, 238, 0.15); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+        .card-icon i { font-size: 24px; color: var(--primary); }
+        .card-header h3 { font-size: 1rem; font-weight: 600; }
+        .card-disciplina { font-size: 0.7rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .card-description { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 16px; line-height: 1.5; }
+        .card-meta { display: flex; gap: 16px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .card-meta span { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--text-muted); }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .card-footer .btn { padding: 8px 16px; font-size: 0.75rem; }
+        .card-footer .btn i { font-size: 0.7rem; }
+
+        /* PAGINAÇÃO */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .page-btn { padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; }
+        .page-btn.active, .page-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(20px); z-index: 2000; justify-content: center; align-items: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-darker); border: 1px solid var(--border); border-radius: 24px; max-width: 700px; width: 90%; max-height: 85vh; overflow-y: auto; animation: fadeInUp 0.3s ease; }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg-darker); }
+        .modal-header h3 { font-size: 1.2rem; }
+        .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary); }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; }
+
+        .question-container { margin-bottom: 32px; padding: 20px; background: var(--bg-card); border-radius: 16px; }
+        .question-text { font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: all 0.2s ease; }
+        .option-item:hover { border-color: var(--primary); background: rgba(67, 97, 238, 0.1); }
+        .option-item.selected { border-color: var(--primary); background: rgba(67, 97, 238, 0.2); }
+        .option-item input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+        .option-item label { flex: 1; cursor: pointer; font-size: 0.85rem; }
+        .question-indicator { display: flex; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .question-counter { font-size: 0.8rem; color: var(--text-secondary); }
+        .question-status { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.1); }
+        .question-status.answered { background: var(--success); color: white; }
+
+        .result-container { text-align: center; padding: 20px; }
+        .result-score { font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 20px 0; }
+        .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 10px; overflow: hidden; margin: 20px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 10px; transition: width 0.5s ease; }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 10px; z-index: 2001; animation: slideIn 0.3s ease; font-size: 0.8rem; }
+        .toast.success { border-left: 4px solid var(--success); }
+
+        @media (max-width: 1024px) { .filters-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; }
+            .menu-mobile.active { display: flex; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .simulados-grid { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo"><a href="dashboard.html"><img src="../assets/logo (2).png" alt="FAU PREP"></a></div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            
+            <a href="home.html">Início</a>
+            <a href="simulados.html" class="active">Simulados</a>
+            <a href="provas.html">Provas</a>
+            <a href="resumos.html">Resumos</a>
+            <a href="progresso.html">Meu Progresso</a>
+            <a href="perfil.html">Perfil</a>
+                        <a href="upgrade.html">Premium</a>
+
+        </nav>
+        <div class="user-menu">
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+            <div class="user-avatar" id="userAvatar">ES</div>
+        </div>
+    </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+     <a href="home.html">Início</a>
+        <a href="simulados.html">Simulados</a>
+        <a href="provas.html" class="active">Provas</a>
+        <a href="resumos.html">Resumos</a>
+        <a href="progresso.html">Meu Progresso</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="upgrade.html">Premium</a>
+</div>
+
+<main class="main-content">
+    <div class="page-title"><h1><i class="fas fa-clipboard-list"></i> Simulados</h1><p>Treine com questões no padrão oficial e acompanhe seu desempenho</p></div>
+
+    <div class="filters-card">
+        <div class="filters-grid">
+            <div class="filter-group"><label><i class="fas fa-search"></i> Buscar</label><input type="text" id="searchInput" placeholder="Nome do simulado..."></div>
+            <div class="filter-group"><label><i class="fas fa-tag"></i> Tipo</label><select id="tipoFilter"><option value="todos">Todos</option><option value="completo">Simulados Completos</option><option value="disciplina">Por Disciplina</option><option value="minis">Minissimulados</option></select></div>
+            <div class="filter-group"><label><i class="fas fa-chart-line"></i> Dificuldade</label><select id="dificuldadeFilter"><option value="todas">Todas</option><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></div>
+            <div class="filter-group"><label><i class="fas fa-arrow-down-wide-short"></i> Ordenar</label><select id="orderFilter"><option value="popular">Mais Popular</option><option value="recente">Mais Recente</option><option value="nome">Nome A-Z</option></select></div>
+            <div class="filter-actions"><button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Filtrar</button><button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Limpar</button></div>
+        </div>
+    </div>
+
+    <div class="simulados-grid" id="simuladosGrid"></div>
+    <div class="pagination" id="pagination"></div>
+</main>
+
+<!-- MODAL DO SIMULADO -->
+<div class="modal" id="simuladoModal">
+    <div class="modal-content">
+        <div class="modal-header"><h3 id="modalTitle">Simulado</h3><button class="modal-close" id="closeModal">&times;</button></div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer"><button class="btn btn-outline" id="prevBtn" style="display: none;"><i class="fas fa-chevron-left"></i> Anterior</button><button class="btn btn-primary" id="nextBtn">Próxima <i class="fas fa-chevron-right"></i></button><button class="btn btn-primary" id="submitBtn" style="display: none;">Finalizar</button></div>
+    </div>
+</div>
+
+<!-- MODAL DE RESULTADO -->
+<div class="modal" id="resultModal">
+    <div class="modal-content"><div class="modal-header"><h3>Resultado do Simulado</h3><button class="modal-close" id="closeResultModal">&times;</button></div><div class="modal-body" id="resultBody"></div><div class="modal-footer"><button class="btn btn-primary" id="closeResultBtn">Fechar</button></div></div>
+</div>
+
+<script>
+    let currentUser = null;
+    let simulados = [
+        { id: 1, titulo: "Simulado Oficial FAU #1", descricao: "Simulado completo no padrão oficial do exame de admissão", tipo: "completo", disciplina: "Geral", questoes: 100, duracao: "4h", dificuldade: "difícil", popularidade: 2345, premium: true, destaque: true, questoesData: null },
+        { id: 2, titulo: "Simulado Oficial FAU #2", descricao: "Versão avançada com questões de nível elevado", tipo: "completo", disciplina: "Geral", questoes: 100, duracao: "4h", dificuldade: "difícil", popularidade: 1876, premium: true, destaque: false, questoesData: null },
+        { id: 3, titulo: "Matemática - Nível Médio", descricao: "50 questões de matemática para treinar os principais tópicos", tipo: "disciplina", disciplina: "Matemática", questoes: 50, duracao: "2h", dificuldade: "médio", popularidade: 3421, premium: false, destaque: false, questoesData: null },
+        { id: 4, titulo: "Português - Interpretação", descricao: "40 questões de interpretação textual e gramática", tipo: "disciplina", disciplina: "Português", questoes: 40, duracao: "1h30", dificuldade: "médio", popularidade: 2890, premium: false, destaque: false, questoesData: null },
+        { id: 5, titulo: "Física - Mecânica", descricao: "30 questões sobre cinemática, dinâmica e trabalho", tipo: "disciplina", disciplina: "Física", questoes: 30, duracao: "1h30", dificuldade: "difícil", popularidade: 1567, premium: true, destaque: false, questoesData: null },
+        { id: 6, titulo: "Minissimulado - Matemática", descricao: "10 questões rápidas para aquecer", tipo: "minis", disciplina: "Matemática", questoes: 10, duracao: "30min", dificuldade: "fácil", popularidade: 4123, premium: false, destaque: false, questoesData: null }
+    ];
+
+    const questoesData = {
+        3: [ { text: "Qual é o valor de x na equação 2x + 10 = 0?", options: ["-5", "5", "10", "-10"], correct: 0 }, { text: "Se um triângulo tem lados 3, 4 e 5, qual é o seu perímetro?", options: ["10", "11", "12", "13"], correct: 2 }, { text: "Qual é a raiz quadrada de 144?", options: ["10", "11", "12", "13"], correct: 2 }, { text: "Qual é o resultado de 15% de 200?", options: ["20", "25", "30", "35"], correct: 2 }, { text: "Se um carro viaja a 60 km/h, quantos km percorre em 2,5 horas?", options: ["120 km", "130 km", "140 km", "150 km"], correct: 3 } ],
+        4: [ { text: "Qual é o sinônimo de 'rápido'?", options: ["Lento", "Ágil", "Pesado", "Devagar"], correct: 1 }, { text: "Qual palavra está escrita corretamente?", options: ["Excessão", "Exceção", "Excessão", "Eceção"], correct: 1 }, { text: "O plural de 'cão' é:", options: ["Cãos", "Cães", "Cães", "Cãos"], correct: 1 }, { text: "Qual é o antônimo de 'alegre'?", options: ["Feliz", "Contente", "Triste", "Animado"], correct: 2 }, { text: "'O menino ___ o livro na mesa.' Qual verbo completa a frase?", options: ["Colocou", "Colocar", "Colocava", "Colocasse"], correct: 0 } ],
+        6: [ { text: "Quanto é 8 × 7?", options: ["48", "56", "64", "72"], correct: 1 }, { text: "Qual é o resultado de 100 ÷ 4?", options: ["20", "25", "30", "35"], correct: 1 }, { text: "Qual fração é equivalente a 0,5?", options: ["1/3", "1/2", "2/3", "3/4"], correct: 1 } ]
+    };
+    for (let sim of simulados) if (questoesData[sim.id]) sim.questoesData = questoesData[sim.id];
+
+    let filteredSimulados = [...simulados], currentPage = 1, itemsPerPage = 6, currentSimulado = null, userAnswers = [], currentQuestionIndex = 0;
+
+    function loadSession() { const saved = localStorage.getItem('fau_prep_user'); if (saved) { currentUser = JSON.parse(saved); document.getElementById('userAvatar').innerText = currentUser.name.substring(0, 2).toUpperCase(); } }
+    loadSession();
+
+    function hasAccess(sim) { return currentUser ? true : !sim.premium; }
+
+    function renderSimulados() {
+        const grid = document.getElementById('simuladosGrid');
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filteredSimulados.slice(start, start + itemsPerPage);
+        if (paginated.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:40px;">Nenhum simulado encontrado</div>'; renderPagination(); return; }
+        grid.innerHTML = paginated.map(sim => `<div class="simulado-card" onclick="openSimulado(${sim.id})"><div class="card-header"><div class="card-icon"><i class="fas fa-clipboard-list"></i></div><div><h3>${sim.titulo}</h3><div class="card-disciplina"><i class="fas fa-book"></i> ${sim.disciplina} • ${sim.questoes} questões</div></div></div><p class="card-description">${sim.descricao}</p><div class="card-meta"><span><i class="fas fa-clock"></i> ${sim.duracao}</span><span><i class="fas fa-chart-line"></i> ${sim.dificuldade}</span><span><i class="fas fa-users"></i> ${sim.popularidade}</span></div><div class="card-footer">${hasAccess(sim) ? `<button class="btn btn-primary"><i class="fas fa-play"></i> Iniciar</button>` : `<button class="btn btn-outline"><i class="fas fa-lock"></i> Premium</button>`}<span style="font-size:0.7rem; color:var(--text-muted);">${sim.premium ? '🔒 Premium' : '🎁 Grátis'}</span></div></div>`).join('');
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredSimulados.length / itemsPerPage);
+        const paginationDiv = document.getElementById('pagination');
+        if (totalPages <= 1) { paginationDiv.innerHTML = ''; return; }
+        let html = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i = 1; i <= totalPages; i++) html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+        html += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}><i class="fas fa-chevron-right"></i></button>`;
+        paginationDiv.innerHTML = html;
+    }
+
+    function changePage(page) { const total = Math.ceil(filteredSimulados.length / itemsPerPage); if (page < 1 || page > total) return; currentPage = page; renderSimulados(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function filterSimulados() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const tipo = document.getElementById('tipoFilter').value;
+        const dificuldade = document.getElementById('dificuldadeFilter').value;
+        const order = document.getElementById('orderFilter').value;
+        filteredSimulados = simulados.filter(s => (search === '' || s.titulo.toLowerCase().includes(search)) && (tipo === 'todos' || s.tipo === tipo) && (dificuldade === 'todas' || s.dificuldade === dificuldade));
+        if (order === 'popular') filteredSimulados.sort((a,b) => b.popularidade - a.popularidade);
+        else if (order === 'nome') filteredSimulados.sort((a,b) => a.titulo.localeCompare(b.titulo));
+        currentPage = 1;
+        renderSimulados();
+    }
+
+    function openSimulado(id) {
+        const sim = simulados.find(s => s.id === id);
+        if (!sim) return;
+        if (!hasAccess(sim)) { showToast('Faça login para aceder a este simulado!', 'error'); return; }
+        currentSimulado = sim;
+        userAnswers = new Array(sim.questoesData.length).fill(-1);
+        currentQuestionIndex = 0;
+        showQuestionModal();
+    }
+
+    function showQuestionModal() {
+        const modal = document.getElementById('simuladoModal');
+        const body = document.getElementById('modalBody');
+        document.getElementById('modalTitle').innerText = currentSimulado.titulo;
+        const q = currentSimulado.questoesData[currentQuestionIndex];
+        const isAnswered = userAnswers[currentQuestionIndex] !== -1;
+        body.innerHTML = `<div class="question-indicator"><span class="question-counter">Questão ${currentQuestionIndex + 1} de ${currentSimulado.questoesData.length}</span><span class="question-status ${isAnswered ? 'answered' : ''}">${isAnswered ? '✓ Respondida' : 'Não respondida'}</span></div>
+            <div class="question-container"><div class="question-text">${q.text}</div><div class="options-list">${q.options.map((opt, idx) => `<div class="option-item ${userAnswers[currentQuestionIndex] === idx ? 'selected' : ''}" onclick="selectOption(${idx})"><input type="radio" name="question" value="${idx}" ${userAnswers[currentQuestionIndex] === idx ? 'checked' : ''}><label>${String.fromCharCode(65+idx)}. ${opt}</label></div>`).join('')}</div></div>`;
+        const isLast = currentQuestionIndex === currentSimulado.questoesData.length - 1;
+        document.getElementById('prevBtn').style.display = currentQuestionIndex > 0 ? 'flex' : 'none';
+        document.getElementById('nextBtn').style.display = isLast ? 'none' : 'flex';
+        document.getElementById('submitBtn').style.display = isLast ? 'flex' : 'none';
+        modal.classList.add('active');
+    }
+
+    function selectOption(optionIndex) { userAnswers[currentQuestionIndex] = optionIndex; showQuestionModal(); }
+    function nextQuestion() { if (currentQuestionIndex < currentSimulado.questoesData.length - 1) { currentQuestionIndex++; showQuestionModal(); } }
+    function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; showQuestionModal(); } }
+    function submitSimulado() { let correct = 0; currentSimulado.questoesData.forEach((q, i) => { if (userAnswers[i] === q.correct) correct++; }); const percent = (correct / currentSimulado.questoesData.length) * 100; showResult(correct, currentSimulado.questoesData.length, percent); document.getElementById('simuladoModal').classList.remove('active'); }
+
+    function showResult(correct, total, percent) {
+        const modal = document.getElementById('resultModal');
+        let feedback = percent >= 80 ? 'Excelente! Continue assim! 🎉' : percent >= 60 ? 'Bom trabalho! Continue praticando. 👍' : percent >= 40 ? 'Você precisa revisar mais os conteúdos. 💪' : 'Estude mais e tente novamente. Não desista! 📚';
+        document.getElementById('resultBody').innerHTML = `<div class="result-container"><i class="fas fa-clipboard-list" style="font-size:48px;color:var(--primary);"></i><div class="result-score">${Math.round(percent)}%</div><p>Você acertou <strong>${correct}</strong> de <strong>${total}</strong> questões</p><div class="progress-bar"><div class="progress-fill" style="width: ${percent}%"></div></div><div class="result-feedback" style="background:var(--bg-card);border-radius:16px;padding:16px;margin-top:16px;"><i class="fas fa-comment-dots"></i> <strong>Feedback:</strong><br>${feedback}</div></div>`;
+        modal.classList.add('active');
+        setTimeout(() => { if (currentUser) { let history = JSON.parse(localStorage.getItem('simulados_history') || '[]'); history.push({ id: currentSimulado.id, titulo: currentSimulado.titulo, data: new Date().toISOString(), nota: percent }); localStorage.setItem('simulados_history', JSON.stringify(history)); } }, 500);
+    }
+
+    function showToast(msg, type) { const t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}"></i><span>${msg}</span>`; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+
+    document.getElementById('searchBtn').addEventListener('click', filterSimulados);
+    document.getElementById('resetBtn').addEventListener('click', () => { document.getElementById('searchInput').value = ''; document.getElementById('tipoFilter').value = 'todos'; document.getElementById('dificuldadeFilter').value = 'todas'; document.getElementById('orderFilter').value = 'popular'; filterSimulados(); });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('simuladoModal').classList.remove('active'));
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+    document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+    document.getElementById('submitBtn').addEventListener('click', submitSimulado);
+    document.getElementById('closeResultModal').addEventListener('click', () => document.getElementById('resultModal').classList.remove('active'));
+    document.getElementById('closeResultBtn').addEventListener('click', () => document.getElementById('resultModal').classList.remove('active'));
+    window.selectOption = selectOption;
+
+    function initTheme() { const saved = localStorage.getItem('theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuMobile = document.getElementById('menuMobile');
+    if (menuToggle) menuToggle.addEventListener('click', () => menuMobile.classList.toggle('active'));
+
+    filterSimulados();
+</script>
+</body>
+</html>

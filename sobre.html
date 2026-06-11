@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Conheça a FAU PREP - Nossa missão é democratizar o acesso à preparação de qualidade para o exame de admissão da FAU.">
+    <title>Sobre Nós | FAU PREP - História, Missão e Valores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        /* VARIÁVEIS GLOBAIS - TEMA FUTURISTA */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --primary-bg: rgba(67, 97, 238, 0.1);
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f59e0b;
+            --dark: #0a0a1a;
+            --darker: #05050f;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.4);
+            --neon-glow-pink: 0 0 20px rgba(247, 37, 133, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HEADER FUTURISTA ========== */
+        header {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 15, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--white);
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray-400);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--white);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-large {
+            padding: 14px 36px;
+            font-size: 1rem;
+        }
+
+        /* ========== PAGE HERO ========== */
+        .page-hero {
+            position: relative;
+            padding: 140px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg .gradient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(67, 97, 238, 0.3), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(114, 9, 183, 0.2), transparent 50%);
+        }
+
+        .hero-bg .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-bg .particle {
+            position: absolute;
+            background: rgba(67, 97, 238, 0.4);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(67, 97, 238, 0.2);
+            border: 1px solid var(--primary);
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-hero p {
+            font-size: 1.125rem;
+            color: var(--gray-400);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== HISTÓRIA ========== */
+        .historia {
+            padding: 80px 0;
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .historia-texto h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .historia-texto .lead {
+            font-size: 1.125rem;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .historia-texto p {
+            color: var(--gray-400);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .historia-texto strong {
+            color: var(--primary);
+        }
+
+        .historia-imagem {
+            position: relative;
+        }
+
+        .historia-imagem img {
+            width: 100%;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .historia-imagem img:hover {
+            transform: scale(1.02);
+            box-shadow: var(--neon-glow);
+        }
+
+        .imagem-legenda {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-top: 12px;
+        }
+
+        /* ========== MISSÃO, VISÃO, VALORES ========== */
+        .missao-visao {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 80px 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mv-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.2), rgba(114, 9, 183, 0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .mv-icon i {
+            font-size: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mv-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .mv-card p {
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        .valores ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 16px;
+        }
+
+        .valores li {
+            padding: 10px 0;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .valores li i {
+            color: var(--success);
+            font-size: 1rem;
+        }
+
+        /* ========== ESTATÍSTICAS ========== */
+        .estatisticas {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.15), rgba(114, 9, 183, 0.15));
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .estatisticas h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .estatisticas .subtitulo {
+            color: var(--gray-400);
+            margin-bottom: 48px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        /* ========== VALORES DETALHADOS ========== */
+        .valores-detalhados {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .valores-detalhados h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--white), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .valores-detalhados .subtitulo {
+            color: var(--gray-400);
+            margin-bottom: 48px;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .valor-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            transition: var(--transition);
+        }
+
+        .valor-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .valor-item i {
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .valor-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .valor-item p {
+            color: var(--gray-400);
+            line-height: 1.6;
+            font-size: 0.875rem;
+        }
+
+        /* ========== EQUIPA ========== */
+        .equipa {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .equipa h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .equipa .subtitulo {
+            color: var(--gray-400);
+            margin-bottom: 48px;
+        }
+
+        .equipa-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .membro {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            transition: var(--transition);
+        }
+
+        .membro:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .membro-foto {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .membro:hover .membro-foto {
+            border-color: var(--secondary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .membro-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .membro h3 {
+            font-size: 1.125rem;
+            margin-bottom: 4px;
+        }
+
+        .membro-cargo {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .membro p {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .membro-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .membro-social a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            transition: var(--transition);
+        }
+
+        .membro-social a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ========== DEPOIMENTOS ========== */
+        .depoimentos {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .depoimentos h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .depoimentos .subtitulo {
+            color: var(--gray-400);
+            margin-bottom: 48px;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .depoimento-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px 28px;
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .depoimento-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .quote-icon {
+            font-size: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0.6;
+            margin-bottom: 20px;
+        }
+
+        .depoimento-card p {
+            color: var(--gray-300);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-size: 0.9375rem;
+        }
+
+        .depoimento-autor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .depoimento-autor img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .depoimento-autor h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .depoimento-autor span {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* ========== CTA FINAL ========== */
+        .cta-final {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.15), rgba(114, 9, 183, 0.15));
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .cta-content h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-content p {
+            color: var(--gray-400);
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== MODAL ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray-400);
+            transition: var(--transition);
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: var(--white);
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 16px;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .modal-form {
+            display: none;
+            padding: 24px;
+        }
+
+        .modal-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--gray-300);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group input::placeholder {
+            color: var(--gray-500);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+        }
+
+        .modal-footer-text {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-top: 20px;
+        }
+
+        .modal-footer-text a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 0 24px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-logo {
+            height: 48px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            margin-bottom: 16px;
+        }
+
+        .footer-tagline {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2001;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        /* ========== RESPONSIVIDADE ========== */
+        @media (max-width: 992px) {
+
+            .stats-grid,
+            .valores-grid,
+            .equipa-grid,
+            .depoimentos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 80px 24px 24px;
+                gap: 20px;
+                transition: right 0.3s ease;
+                z-index: 1000;
+                border-left: 1px solid var(--glass-border);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav a {
+                width: 100%;
+                font-size: 1rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .page-hero {
+                padding: 120px 0 60px;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .historia-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stats-grid,
+            .valores-grid,
+            .equipa-grid,
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-tagline {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .footer-socials {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .mv-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGAÇÃO PRINCIPAL -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo (2).png" alt="FAU PREP - Logotipo da plataforma">
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Início</a>
+                <a href="index.html#plataforma">Plataforma</a>
+                <a href="index.html#conteudo-gratuito">Conteúdo Grátis</a>
+                <a href="index.html#pacote">Premium</a>
+                <a href="home.html">Início</a>
+            <a href="simulados.html">Simulados</a>
+                <a href="sobre.html" class="active">Sobre</a>
+                <a href="index.html#contacto">Contacto</a>
+                <div class="nav-buttons">
+                    <a href="login.html"><button class="btn btn-outline">Entrar</button></a>
+                    <a href="login.html"><button class="btn btn-primary">Registar</button></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO DA PÁGINA SOBRE -->
+        <section class="page-hero">
+            <div class="hero-bg">
+                <div class="gradient"></div>
+                <div class="particles" id="particles"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i> Conheça-nos
+                    </div>
+                    <h1>Sobre a FAU PREP</h1>
+                    <p>A história por trás da plataforma que já ajudou milhares de candidatos a garantir a sua vaga na FAU.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOSSA HISTÓRIA -->
+        <section class="historia">
+            <div class="container">
+                <div class="historia-grid">
+                    <div class="historia-texto">
+                        <h2>Nossa História</h2>
+                        <p class="lead">Nascemos da necessidade de tornar a preparação para a FAU mais acessível e eficaz.</p>
+                        <p>Tudo começou em 2023, quando um grupo de estudantes e ex-candidatos da FAU percebeu uma dificuldade comum: a falta de materiais específicos e organizados para o exame de admissão. Os candidatos tinham que garimpar provas antigas em grupos de WhatsApp, estudar com materiais genéricos ou pagar por cursos presenciais caros.</p>
+                        <p>Foi assim que surgiu a <strong>FAU PREP</strong> - uma plataforma digital que reúne provas anteriores, resumos completos e simulados no padrão oficial, tudo num só lugar e com preço acessível.</p>
+                        <p>Hoje, orgulhamo-nos de ter <strong>mais de 5.000 alunos registados</strong> e uma <strong>taxa de aprovação superior a 80%</strong> entre os nossos utilizadores premium.</p>
+                    </div>
+                    <div class="historia-imagem">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&h=400&fit=crop" alt="Equipe FAU PREP">
+                        <div class="imagem-legenda">Equipe fundadora da FAU PREP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSÃO, VISÃO E VALORES -->
+        <section class="missao-visao">
+            <div class="container">
+                <div class="mv-grid">
+                    <div class="mv-card missao">
+                        <div class="mv-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Missão</h3>
+                        <p>Democratizar o acesso à preparação de qualidade para o exame de admissão da FAU, oferecendo materiais completos, atualizados e acessíveis a todos os candidatos.</p>
+                    </div>
+
+                    <div class="mv-card visao">
+                        <div class="mv-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Visão</h3>
+                        <p>Ser a plataforma de preparação número 1 para estudantes angolanos, expandindo para todas as faculdades do país e transformando a educação em Angola.</p>
+                    </div>
+
+                    <div class="mv-card valores">
+                        <div class="mv-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Valores</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Excelência Acadêmica</li>
+                            <li><i class="fas fa-check-circle"></i> Acessibilidade</li>
+                            <li><i class="fas fa-check-circle"></i> Inovação</li>
+                            <li><i class="fas fa-check-circle"></i> Compromisso com o Aluno</li>
+                            <li><i class="fas fa-check-circle"></i> Transparência</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section class="estatisticas">
+            <div class="container">
+                <h2>Números que comprovam nosso impacto</h2>
+                <p class="subtitulo">Resultados reais alcançados pelos nossos alunos</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="5000">0</span>
+                        <span class="stat-label">Alunos registados</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-label">Provas disponíveis</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="2000">0</span>
+                        <span class="stat-label">Questões resolvidas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="80">0</span>
+                        <span class="stat-label">Taxa de aprovação %</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALORES DETALHADOS -->
+        <section class="valores-detalhados">
+            <div class="container">
+                <h2>O que nos move</h2>
+                <p class="subtitulo">Os princípios que guiam cada decisão na FAU PREP</p>
+                <div class="valores-grid">
+                    <div class="valor-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Excelência Acadêmica</h3>
+                        <p>Todos os nossos materiais são desenvolvidos por professores experientes e atualizados conforme o edital oficial da FAU.</p>
+                    </div>
+                    <div class="valor-item">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3>Acessibilidade</h3>
+                        <p>Oferecemos conteúdo gratuito para quem não pode pagar e planos premium com preço justo para todos.</p>
+                    </div>
+                    <div class="valor-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Inovação</h3>
+                        <p>Utilizamos tecnologia de ponta para criar simulados com correção automática e acompanhamento de progresso.</p>
+                    </div>
+                    <div class="valor-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Compromisso com o Aluno</h3>
+                        <p>Estamos sempre disponíveis para tirar dúvidas e melhorar a plataforma com base no feedback dos utilizadores.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EQUIPA -->
+        <section class="equipa">
+            <div class="container">
+                <h2>Conheça a nossa equipa</h2>
+                <p class="subtitulo">Profissionais apaixonados por educação e dedicados ao seu sucesso</p>
+                <div class="equipa-grid">
+                    <div class="membro">
+                        <div class="membro-foto">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Fundador">
+                        </div>
+                        <h3>João Mendes</h3>
+                        <span class="membro-cargo">CEO & Fundador</span>
+                        <p>Ex-candidato FAU e empreendedor apaixonado por educação. Idealizou a FAU PREP para ajudar outros estudantes.</p>
+                        <div class="membro-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="membro">
+                        <div class="membro-foto">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Coordenadora Pedagógica">
+                        </div>
+                        <h3>Dra. Ana Silva</h3>
+                        <span class="membro-cargo">Coordenadora Pedagógica</span>
+                        <p>Doutora em Educação com mais de 15 anos de experiência na preparação de candidatos para exames de admissão.</p>
+                        <div class="membro-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="membro">
+                        <div class="membro-foto">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="CTO">
+                        </div>
+                        <h3>Carlos Alberto</h3>
+                        <span class="membro-cargo">CTO & Lead Developer</span>
+                        <p>Engenheiro de software especializado em plataformas educacionais. Responsável pela tecnologia da FAU PREP.</p>
+                        <div class="membro-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="membro">
+                        <div class="membro-foto">
+                            <img src="https://randomuser.me/api/portraits/women/89.jpg" alt="Especialista em Matemática">
+                        </div>
+                        <h3>Prof. Maria Santos</h3>
+                        <span class="membro-cargo">Especialista em Matemática</span>
+                        <p>Professora de Matemática com vasta experiência em preparação para exames. Autora dos resumos e simulados.</p>
+                        <div class="membro-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPOIMENTOS -->
+        <section class="depoimentos">
+            <div class="container">
+                <h2>O que dizem os nossos alunos</h2>
+                <p class="subtitulo">Histórias reais de aprovação e sucesso</p>
+                <div class="depoimentos-grid">
+                    <div class="depoimento-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>A FAU PREP foi essencial para minha aprovação em Medicina. Os simulados são idênticos ao exame real e os resumos me ajudaram a revisar tudo de forma eficiente.</p>
+                        <div class="depoimento-autor">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Aluna aprovada">
+                            <div>
+                                <h4>Marina Oliveira</h4>
+                                <span>Aprovada em Medicina - 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="depoimento-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>Consegui organizar meus estudos de forma muito mais eficiente. As provas anteriores organizadas por disciplina economizaram horas da minha preparação.</p>
+                        <div class="depoimento-autor">
+                            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Aluno aprovado">
+                            <div>
+                                <h4>Lucas Fernando</h4>
+                                <span>Aprovado em Engenharia - 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="depoimento-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>O melhor investimento que fiz para o exame. O preço é acessível e o conteúdo é de altíssima qualidade. Recomendo a todos os candidatos!</p>
+                        <div class="depoimento-autor">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Aluna aprovada">
+                            <div>
+                                <h4>Patrícia Kiala</h4>
+                                <span>Aprovada em Direito - 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <section class="cta-final">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Pronto para começar sua jornada?</h2>
+                    <p>Junte-se a milhares de alunos que já garantiram a sua vaga na FAU com a nossa ajuda.</p>
+                    <div class="cta-buttons">
+                        <a href="login.html"><button class="btn btn-primary btn-large" id="ctaRegistrar">Criar conta gratuita</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE LOGIN -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Aceder à conta</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Entrar</button>
+                <button class="tab-btn" data-tab="register">Registar</button>
+            </div>
+            <form id="loginForm" class="modal-form active">
+                <div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" placeholder="seu@email.com" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="loginPassword" placeholder="••••••" required></div>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                <p class="modal-footer-text">Não tem conta? <a href="#" id="switchToRegister">Registar</a></p>
+            </form>
+            <form id="registerForm" class="modal-form">
+                <div class="form-group"><label>Nome completo</label><input type="text" id="registerName" placeholder="Seu nome" required></div>
+                <div class="form-group"><label>E-mail</label><input type="email" id="registerEmail" placeholder="seu@email.com" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required></div>
+                <button type="submit" class="btn btn-primary btn-block">Criar conta gratuita</button>
+                <p class="modal-footer-text">Já tem conta? <a href="#" id="switchToLogin">Entrar</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="assets/logo (2).png" alt="FAU PREP" class="footer-logo">
+                    <p class="footer-tagline">A plataforma de preparação para o exame de admissão da FAU. Simples, completa e eficaz.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Plataforma</h4>
+                    <ul>
+                        <li><a href="provas.html">Provas</a></li>
+                        <li><a href="resumo.html">Resumos</a></li>
+                        <li><a href="home.html">Início</a>
+            <a href="simulados.html">Simulados</a></li>
+                        <li><a href="#">Progresso</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre nós</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Política de privacidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">FAU PREP © 2026. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== PARTICLES ==========
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 4 + 1;
+                const duration = Math.random() * 15 + 5;
+                const delay = Math.random() * 10;
+                const left = Math.random() * 100;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ========== HEADER SCROLL ==========
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // ========== ANIMAÇÃO DE ESTATÍSTICAS ==========
+        const statNumbers = document.querySelectorAll('.stat-number');
+
+        function animateNumbers() {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const updateNumber = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.innerText = Math.floor(current);
+                        requestAnimationFrame(updateNumber);
+                    } else {
+                        stat.innerText = target;
+                    }
+                };
+                updateNumber();
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        const estatisticasSection = document.querySelector('.estatisticas');
+        if (estatisticasSection) observer.observe(estatisticasSection);
+
+        // ========== SCROLL REVEAL ==========
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.mv-card, .valor-item, .membro, .depoimento-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // ========== MODAL DE LOGIN ==========
+        const modal = document.getElementById('loginModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const ctaRegistrar = document.getElementById('ctaRegistrar');
+        const closeModal = document.getElementById('closeModal');
+
+        function openModal(tab = 'login') {
+            modal.classList.add('active');
+            switchTab(tab);
+        }
+
+        function closeModalFunc() {
+            modal.classList.remove('active');
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(btn => btn.classList.remove('active'));
+
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                document.querySelector('.tab-btn[data-tab="login"]').classList.add('active');
+            } else {
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+                document.querySelector('.tab-btn[data-tab="register"]').classList.add('active');
+            }
+        }
+
+        if (loginBtn) loginBtn.addEventListener('click', () => openModal('login'));
+        if (registerBtn) registerBtn.addEventListener('click', () => openModal('register'));
+        if (ctaRegistrar) ctaRegistrar.addEventListener('click', () => openModal('register'));
+        if (closeModal) closeModal.addEventListener('click', closeModalFunc);
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModalFunc();
+        });
+
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+
+        if (switchToRegister) switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('register');
+        });
+
+        if (switchToLogin) switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('login');
+        });
+
+        // ========== SIMULAÇÃO DE LOGIN ==========
+        function showToast(message, type = 'info') {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i><span>${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function saveUserSession(user) {
+            localStorage.setItem('fau_prep_user', JSON.stringify(user));
+        }
+
+        function updateUIAfterLogin(userName) {
+            const navButtons = document.querySelector('.nav-buttons');
+            if (navButtons) {
+                navButtons.innerHTML = `<span class="user-name" style="display:flex;align-items:center;gap:8px;"><i class="fas fa-user-circle"></i> ${userName}</span><button class="btn btn-outline" id="logoutBtn">Sair</button>`;
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', () => {
+                        localStorage.removeItem('fau_prep_user');
+                        window.location.reload();
+                    });
+                }
+            }
+            closeModalFunc();
+            showToast(`Bem-vindo(a), ${userName}!`, 'success');
+        }
+
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                if (email && password) {
+                    const userName = email.split('@')[0];
+                    saveUserSession({ name: userName, email: email, isPremium: false });
+                    updateUIAfterLogin(userName);
+                }
+            });
+        }
+
+        const registerFormEl = document.getElementById('registerForm');
+        if (registerFormEl) {
+            registerFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                if (name && email && password && password.length >= 6) {
+                    saveUserSession({ name: name, email: email, isPremium: false });
+                    updateUIAfterLogin(name);
+                } else if (password.length < 6) {
+                    showToast('A senha deve ter no mínimo 6 caracteres', 'error');
+                }
+            });
+        }
+
+        const savedUser = localStorage.getItem('fau_prep_user');
+        if (savedUser) {
+            const user = JSON.parse(savedUser);
+            updateUIAfterLogin(user.name);
+        }
+
+        // ========== MENU MOBILE ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', function () {
+                mainNav.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if (mainNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

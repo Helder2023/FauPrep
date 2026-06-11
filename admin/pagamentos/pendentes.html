@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Pagamentos Pendentes - FAU PREP Admin">
+    <title>Admin | Pagamentos Pendentes - FAU PREP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200..800&display=swap');
+
+        /* ========== VARIÁVEIS ========== */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4cc9f0;
+            
+            --bg-dark: #0a0e17;
+            --bg-darker: #06080f;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #8b93a7;
+            --text-muted: #5a627a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --active-bg: rgba(67, 97, 238, 0.12);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+
+        body.light-theme {
+            --bg-dark: #f0f2f8;
+            --bg-darker: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1a1f36;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --hover-bg: rgba(0, 0, 0, 0.03);
+            --active-bg: rgba(67, 97, 238, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== SIDEBAR ========== */
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: var(--bg-darker);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: var(--border); }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        .sidebar-header { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .sidebar-header .logo { height: 42px; width: auto; }
+        .logo-text { font-weight: 700; font-size: 1.125rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-badge { font-size: 0.625rem; background: rgba(67, 97, 238, 0.15); padding: 2px 8px; border-radius: 20px; color: var(--primary-light); }
+
+        .stats-mini {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 16px 24px;
+            border: 1px solid var(--border);
+        }
+        .stat-item { display: flex; justify-content: space-between; margin-bottom: 12px; }
+        .stat-label { font-size: 0.75rem; color: var(--text-secondary); }
+        .stat-value { font-weight: 600; font-size: 0.875rem; }
+        .stat-value.premium { color: var(--warning); }
+        .stat-value.danger { color: var(--danger); }
+
+        .sidebar-nav { padding: 0 12px 24px; }
+        .nav-section { margin-bottom: 8px; }
+        .nav-section-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--text-muted); padding: 12px 12px 8px; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .nav-link i { width: 22px; font-size: 1.125rem; }
+        .nav-link span { font-size: 0.875rem; font-weight: 500; }
+        .nav-link:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .nav-link.active { background: var(--active-bg); color: var(--primary-light); border-left: 3px solid var(--primary); }
+        .nav-divider { height: 1px; background: var(--border); margin: 16px 12px; }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 24px 32px;
+            transition: all 0.3s ease;
+            width: calc(100% - 280px);
+            max-width: calc(100% - 280px);
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title h1 { font-size: 1.5rem; font-weight: 700; }
+        .page-title p { font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px; }
+
+        .admin-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px;
+            cursor: pointer;
+        }
+        .theme-toggle i { font-size: 0.875rem; color: var(--text-secondary); }
+        .theme-toggle .light-icon { display: none; }
+        body.light-theme .theme-toggle .dark-icon { display: none; }
+        body.light-theme .theme-toggle .light-icon { display: inline; }
+
+        .notification-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        .notification-btn:hover { border-color: var(--primary); }
+        .notification-dot { position: absolute; top: 8px; right: 10px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; animation: pulse 2s infinite; }
+
+        .admin-info { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .admin-name { font-size: 0.875rem; font-weight: 600; }
+        .admin-role { font-size: 0.7rem; color: var(--text-secondary); }
+
+        /* ========== STATS CARDS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .stat-card-icon { font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+        .stat-card-value { font-size: 1.75rem; font-weight: 700; }
+        .stat-card-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+        .stat-trend { font-size: 0.7rem; margin-top: 8px; color: var(--warning); }
+
+        /* ========== FILTROS ========== */
+        .filters-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            align-items: flex-end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .filter-group label i { margin-right: 4px; }
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .filter-group input::placeholder { color: var(--text-muted); }
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .filter-actions .btn { white-space: nowrap; }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--neon-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--text-primary); background: rgba(67, 97, 238, 0.05); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+
+        /* ========== TABELA RESPONSIVA ========== */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .table-header h3 { font-size: 1.125rem; font-weight: 600; }
+        .table-stats { font-size: 0.875rem; color: var(--text-secondary); }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+        .data-table th {
+            text-align: left;
+            padding: 14px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table td {
+            padding: 14px 12px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table tr:hover td { background: var(--hover-bg); }
+        .data-table th:first-child, .data-table td:first-child { padding-left: 20px; }
+        .data-table th:last-child, .data-table td:last-child { padding-right: 20px; }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; min-width: 160px; }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        .user-info h4 { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+        .user-info p { font-size: 0.7rem; color: var(--text-secondary); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-multicaixa { background: rgba(67, 97, 238, 0.2); color: var(--primary-light); }
+        .badge-transfer { background: rgba(114, 9, 183, 0.2); color: var(--secondary); }
+        .badge-deposit { background: rgba(76, 201, 240, 0.2); color: var(--info); }
+
+        .action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .action-btn.success:hover { border-color: var(--success); color: var(--success); }
+        .action-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            padding: 6px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .page-btn:hover, .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--bg-darker);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .detail-value { font-weight: 500; }
+        .comprovativo-link {
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comprovativo-link:hover { text-decoration: underline; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2001;
+            animation: slideIn 0.3s ease;
+            font-size: 0.875rem;
+        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+
+        .menu-toggle { display: none; position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; }
+
+        @media (max-width: 1200px) { .filters-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; padding-top: 80px; width: 100%; max-width: 100%; }
+            .menu-toggle { display: block; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .main-content { padding: 80px 16px 24px; }
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            .admin-actions { width: 100%; justify-content: space-between; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .table-header { flex-direction: column; align-items: flex-start; }
+            .filter-actions { flex-direction: column; width: 100%; }
+            .filter-actions .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="../../assets/logo (2).png" alt="FAU PREP" class="logo">
+                    <div><span class="logo-badge">Admin</span></div>
+                </div>
+            </div>
+            <div class="stats-mini">
+                <div class="stat-item"><span class="stat-label">Total Alunos</span><span class="stat-value">1.247</span>
+                </div>
+                <div class="stat-item"><span class="stat-label">Premium Ativos</span><span
+                        class="stat-value premium">342</span></div>
+                <div class="stat-item"><span class="stat-label">Receita Mês</span><span class="stat-value">1.710.000
+                        Kz</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section"><a href="../home.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Dashboard</span></a></div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Utilizadores</div>
+                    <a href="../usuarios/lista.html" class="nav-link"><i
+                            class="fas fa-users"></i><span>Utilizadores</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Assinaturas</div>
+                    <a href="../assinaturas/planos.html" class="nav-link"><i
+                            class="fas fa-tags"></i><span>Planos</span></a>
+                    <a href="../assinaturas/assinatura.html" class="nav-link"><i
+                            class="fas fa-list-alt"></i><span>Assinaturas Ativas</span></a>
+                    <a href="../assinaturas/renovacoes.html" class="nav-link"><i
+                            class="fas fa-sync-alt"></i><span>Renovações</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Pagamentos</div>
+                    <a href="transacoes.html" class="nav-link"><i
+                            class="fas fa-exchange-alt"></i><span>Transações</span></a>
+                    <a href="pendentes.html" class="nav-link active"><i
+                            class="fas fa-clock"></i><span>Pendentes</span></a>
+                    <a href="inadimplentes.html" class="nav-link"><i
+                            class="fas fa-exclamation-triangle"></i><span>Inadimplentes</span></a>
+                    <a href="financas.html" class="nav-link"><i
+                            class="fas fa-chart-line"></i><span>Finanças</span></a>
+                    <a href="saidas.html" class="nav-link"><i
+                            class="fas fa-arrow-up"></i><span>Saídas</span></a>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Conteúdo</div>
+                    <a href="../conteudos/provas.html" class="nav-link"><i
+                            class="fas fa-file-alt"></i><span>Provas</span></a>
+                    <a href="../conteudos/simulados.html" class="nav-link"><i
+                            class="fas fa-clipboard-list"></i><span>Simulados</span></a>
+                    <a href="../conteudos/resumo.html" class="nav-link"><i
+                            class="fas fa-book-open"></i><span>Resumos</span></a>
+                             <a href="../conteudos/instituicoes.html" class="nav-link"><i
+                            class="fas fa-university"></i><span>Instituições</span></a> 
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Sistema</div>
+                    <a href="../sistema/relatorio.html" class="nav-link"><i
+                            class="fas fa-chart-bar"></i><span>Relatórios</span></a>
+                    <a href="../sistema/configuracoes.html" class="nav-link"><i
+                            class="fas fa-cog"></i><span>Configurações</span></a>
+                    <a href="../admins/admins.html" class="nav-link"><i
+                            class="fas fa-user-shield"></i><span>Administradores</span></a>
+                    <a href="../logout.html" class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Sair</span></a>
+                </div>
+            </nav>
+        </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+
+        <div class="top-bar">
+            <div class="page-title">
+                <h1><i class="fas fa-clock"></i> Pagamentos Pendentes</h1>
+                <p>Gerencie pagamentos aguardando confirmação e validação</p>
+            </div>
+            <div class="admin-actions">
+                <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun light-icon"></i><i class="fas fa-moon dark-icon"></i></div>
+                <div class="notification-btn"><i class="fas fa-bell"></i><div class="notification-dot"></div></div>
+                <div class="admin-info"><div class="admin-avatar">AD</div><div><div class="admin-name">Administrador</div><div class="admin-role">Super Admin</div></div></div>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-card-value" id="totalPendentes">86</div>
+                <div class="stat-card-label">Total Pendentes</div>
+                <div class="stat-trend"><i class="fas fa-hourglass-half"></i> Aguardando análise</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-calendar-week"></i></div>
+                <div class="stat-card-value" id="pendentes7dias">23</div>
+                <div class="stat-card-label">Últimos 7 dias</div>
+                <div class="stat-trend"><i class="fas fa-arrow-up"></i> +5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div class="stat-card-value" id="valorTotalPendente">128.500</div>
+                <div class="stat-card-label">Valor Total (Kz)</div>
+                <div class="stat-trend" style="color: var(--warning);">Aguardando liberação</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-card-value" id="comprovantesEnviados">42</div>
+                <div class="stat-card-label">Comprovantes Enviados</div>
+                <div class="stat-trend"><i class="fas fa-file-pdf"></i> Aguardando validação</div>
+            </div>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-card">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i> Buscar</label>
+                    <input type="text" id="searchInput" placeholder="Nome, email ou ID...">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-credit-card"></i> Método</label>
+                    <select id="metodoFilter">
+                        <option value="todos">Todos</option>
+                        <option value="multicaixa">Multicaixa Express</option>
+                        <option value="transferencia">Transferência Bancária</option>
+                        <option value="deposito">Depósito em conta</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Período</label>
+                    <select id="periodoFilter">
+                        <option value="todos">Todo período</option>
+                        <option value="7">Últimos 7 dias</option>
+                        <option value="15">Últimos 15 dias</option>
+                        <option value="30">Últimos 30 dias</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-file-alt"></i> Comprovativo</label>
+                    <select id="comprovanteFilter">
+                        <option value="todos">Todos</option>
+                        <option value="comprovante">Com comprovativo</option>
+                        <option value="sem_comprovante">Sem comprovativo</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Filtrar</button>
+                    <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Limpar</button>
+                    <button class="btn btn-success" id="exportBtn"><i class="fas fa-download"></i> Exportar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA DE PAGAMENTOS PENDENTES -->
+        <div class="table-card">
+            <div class="table-header">
+                <h3><i class="fas fa-clock"></i> Pagamentos Aguardando Confirmação</h3>
+                <div class="table-stats">Total: <span id="totalCount">0</span> pendentes</div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Data</th>
+                            <th>Aluno</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Método</th>
+                            <th>Comprovativo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL DETALHES -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> Detalhes do Pagamento</h3>
+            <button class="modal-close" id="closeDetailsModal">&times;</button>
+        </div>
+        <div class="modal-body" id="detailsBody"></div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="closeDetailsBtn">Cancelar</button>
+            <button class="btn btn-danger" id="rejectPaymentBtn">Rejeitar</button>
+            <button class="btn btn-success" id="confirmPaymentBtn">Confirmar Pagamento</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== DADOS MOCKADOS ==========
+    let pagamentosPendentes = [
+        { id: "PND001", data: "2026-06-15 14:30:22", aluno: "Ana Carolina Santos", email: "ana.santos@email.com", descricao: "Assinatura Premium Semestral", valor: 5000, metodo: "multicaixa", avatar: "AS", comprovativo: "comprovante_001.pdf", referencia: "MULTI-20260615-001" },
+        { id: "PND002", data: "2026-06-14 10:15:45", aluno: "Bruno Miguel Costa", email: "bruno.costa@email.com", descricao: "Assinatura Premium Mensal", valor: 5000, metodo: "transferencia", avatar: "BC", comprovativo: null, referencia: "TRF-20260614-002" },
+        { id: "PND003", data: "2026-06-12 09:45:12", aluno: "Carla Fernanda Lima", email: "carla.lima@email.com", descricao: "Assinatura Premium Anual", valor: 5000, metodo: "deposito", avatar: "CL", comprovativo: "comprovante_003.pdf", referencia: "DEP-20260612-003" },
+        { id: "PND004", data: "2026-06-10 16:20:33", aluno: "Daniel Oliveira", email: "daniel.oliveira@email.com", descricao: "Assinatura Premium Semestral", valor: 5000, metodo: "multicaixa", avatar: "DO", comprovativo: "comprovante_004.pdf", referencia: "MULTI-20260610-004" },
+        { id: "PND005", data: "2026-06-08 11:00:18", aluno: "Elisa Mendes", email: "elisa.mendes@email.com", descricao: "Assinatura Premium Mensal", valor: 5000, metodo: "transferencia", avatar: "EM", comprovativo: null, referencia: "TRF-20260608-005" },
+        { id: "PND006", data: "2026-06-05 08:30:05", aluno: "Fábio Rodrigues", email: "fabio.rodrigues@email.com", descricao: "Assinatura Premium Semestral", valor: 5000, metodo: "deposito", avatar: "FR", comprovativo: "comprovante_006.pdf", referencia: "DEP-20260605-006" },
+        { id: "PND007", data: "2026-06-03 14:15:42", aluno: "Gabriela Santos", email: "gabriela.santos@email.com", descricao: "Assinatura Premium Anual", valor: 5000, metodo: "multicaixa", avatar: "GS", comprovativo: null, referencia: "MULTI-20260603-007" },
+        { id: "PND008", data: "2026-06-01 09:45:30", aluno: "Henrique Alves", email: "henrique.alves@email.com", descricao: "Assinatura Premium Semestral", valor: 5000, metodo: "transferencia", avatar: "HA", comprovativo: "comprovante_008.pdf", referencia: "TRF-20260601-008" }
+    ];
+
+    let filteredPendentes = [...pagamentosPendentes];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let currentPendente = null;
+
+    function getMetodoBadge(metodo) {
+        const badges = {
+            'multicaixa': '<span class="badge badge-multicaixa"><i class="fas fa-mobile-alt"></i> Multicaixa Express</span>',
+            'transferencia': '<span class="badge badge-transfer"><i class="fas fa-university"></i> Transferência Bancária</span>',
+            'deposito': '<span class="badge badge-deposit"><i class="fas fa-money-bill"></i> Depósito em conta</span>'
+        };
+        return badges[metodo] || '<span class="badge">Desconhecido</span>';
+    }
+
+    function getComprovanteBadge(comprovativo) {
+        if (comprovativo) {
+            return '<span class="badge badge-success" style="background: rgba(16, 185, 129, 0.2);"><i class="fas fa-file-pdf"></i> Enviado</span>';
+        }
+        return '<span class="badge badge-pending"><i class="fas fa-clock"></i> Aguardando</span>';
+    }
+
+    function formatDateTime(dateStr) {
+        const date = new Date(dateStr);
+        return date.toLocaleDateString('pt-AO') + ' ' + date.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filteredPendentes.slice(start, start + itemsPerPage);
+        
+        if (paginated.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;"><i class="fas fa-check-circle" style="font-size:40px; color: var(--success);"></i><p style="margin-top:12px;">Nenhum pagamento pendente encontrado</p></td></tr>`;
+            document.getElementById('totalCount').innerText = filteredPendentes.length;
+            renderPagination();
+            return;
+        }
+        
+        tbody.innerHTML = paginated.map(pag => `
+            <tr>
+                <td style="font-weight:600;">${pag.id}</td>
+                <td style="white-space: nowrap;">${formatDateTime(pag.data)}</td>
+                <td>
+                    <div class="user-cell">
+                        <div class="user-avatar">${pag.avatar}</div>
+                        <div class="user-info">
+                            <h4>${pag.aluno}</h4>
+                            <p>${pag.email}</p>
+                        </div>
+                    </div>
+                </td>
+                <td style="max-width:180px;">${pag.descricao}</td>
+                <td style="font-weight:600; color: var(--warning);">${pag.valor.toLocaleString()} Kz</td>
+                <td>${getMetodoBadge(pag.metodo)}</td>
+                <td>${getComprovanteBadge(pag.comprovativo)}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="openDetails('${pag.id}')" title="Ver detalhes"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn success" onclick="confirmPayment('${pag.id}')" title="Confirmar"><i class="fas fa-check"></i></button>
+                        <button class="action-btn danger" onclick="rejectPayment('${pag.id}')" title="Rejeitar"><i class="fas fa-times"></i></button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+        
+        document.getElementById('totalCount').innerText = filteredPendentes.length;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredPendentes.length / itemsPerPage);
+        if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+        let html = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage-1 && i <= currentPage+1))
+                html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+            else if (i === currentPage-2 || i === currentPage+2) html += `<span style="padding:0 6px;">...</span>`;
+        }
+        html += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}><i class="fas fa-chevron-right"></i></button>`;
+        document.getElementById('pagination').innerHTML = html;
+    }
+
+    function changePage(page) { const total = Math.ceil(filteredPendentes.length / itemsPerPage); if(page<1||page>total) return; currentPage=page; renderTable(); }
+
+    function filterPendentes() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const metodo = document.getElementById('metodoFilter').value;
+        const periodo = document.getElementById('periodoFilter').value;
+        const comprovante = document.getElementById('comprovanteFilter').value;
+        
+        filteredPendentes = pagamentosPendentes.filter(pag => {
+            const matchSearch = pag.aluno.toLowerCase().includes(search) || pag.email.toLowerCase().includes(search) || pag.id.toLowerCase().includes(search);
+            const matchMetodo = metodo === 'todos' || pag.metodo === metodo;
+            let matchPeriodo = true;
+            if (periodo !== 'todos') {
+                const dataPag = new Date(pag.data);
+                const hoje = new Date();
+                const diasDiff = Math.ceil((hoje - dataPag) / (1000 * 60 * 60 * 24));
+                matchPeriodo = diasDiff <= parseInt(periodo);
+            }
+            let matchComprovante = true;
+            if (comprovante === 'comprovante') matchComprovante = pag.comprovativo !== null;
+            if (comprovante === 'sem_comprovante') matchComprovante = pag.comprovativo === null;
+            return matchSearch && matchMetodo && matchPeriodo && matchComprovante;
+        });
+        currentPage = 1;
+        renderTable();
+        updateStats();
+    }
+
+    function openDetails(id) {
+        currentPendente = pagamentosPendentes.find(p => p.id === id);
+        if (!currentPendente) return;
+        
+        const modalBody = document.getElementById('detailsBody');
+        modalBody.innerHTML = `
+            <div class="detail-row"><span class="detail-label">ID do Pagamento:</span><span class="detail-value">${currentPendente.id}</span></div>
+            <div class="detail-row"><span class="detail-label">Data/Hora:</span><span class="detail-value">${formatDateTime(currentPendente.data)}</span></div>
+            <div class="detail-row"><span class="detail-label">Aluno:</span><span class="detail-value">${currentPendente.aluno} (${currentPendente.email})</span></div>
+            <div class="detail-row"><span class="detail-label">Descrição:</span><span class="detail-value">${currentPendente.descricao}</span></div>
+            <div class="detail-row"><span class="detail-label">Valor:</span><span class="detail-value" style="font-weight:700; color:var(--warning);">${currentPendente.valor.toLocaleString()} Kz</span></div>
+            <div class="detail-row"><span class="detail-label">Método:</span><span class="detail-value">${getMetodoBadge(currentPendente.metodo)}</span></div>
+            <div class="detail-row"><span class="detail-label">Referência:</span><span class="detail-value">${currentPendente.referencia || '—'}</span></div>
+            <div class="detail-row"><span class="detail-label">Comprovativo:</span><span class="detail-value">${currentPendente.comprovativo ? `<a href="#" class="comprovativo-link" onclick="viewComprovante('${currentPendente.comprovativo}')"><i class="fas fa-file-pdf"></i> ${currentPendente.comprovativo}</a>` : '<span style="color: var(--text-muted);">Não enviado</span>'}</span></div>
+        `;
+        
+        document.getElementById('detailsModal').classList.add('active');
+    }
+
+    function confirmPayment(id) {
+        if (confirm('Tem certeza que deseja confirmar este pagamento? O aluno terá acesso premium ativado.')) {
+            const index = pagamentosPendentes.findIndex(p => p.id === id);
+            if (index !== -1) {
+                pagamentosPendentes.splice(index, 1);
+                filteredPendentes = [...pagamentosPendentes];
+                renderTable();
+                updateStats();
+                showToast(`Pagamento ${id} confirmado com sucesso!`, 'success');
+            }
+        }
+        document.getElementById('detailsModal').classList.remove('active');
+    }
+
+    function rejectPayment(id) {
+        if (confirm('Tem certeza que deseja rejeitar este pagamento? O aluno será notificado.')) {
+            const index = pagamentosPendentes.findIndex(p => p.id === id);
+            if (index !== -1) {
+                pagamentosPendentes.splice(index, 1);
+                filteredPendentes = [...pagamentosPendentes];
+                renderTable();
+                updateStats();
+                showToast(`Pagamento ${id} rejeitado.`, 'error');
+            }
+        }
+        document.getElementById('detailsModal').classList.remove('active');
+    }
+
+    function viewComprovante(filename) {
+        showToast(`Abrindo comprovante: ${filename}`, 'info');
+    }
+
+    function updateStats() {
+        const total = pagamentosPendentes.length;
+        const ultimos7dias = pagamentosPendentes.filter(p => {
+            const dataPag = new Date(p.data);
+            const hoje = new Date();
+            const diasDiff = Math.ceil((hoje - dataPag) / (1000 * 60 * 60 * 24));
+            return diasDiff <= 7;
+        }).length;
+        const valorTotal = pagamentosPendentes.reduce((sum, p) => sum + p.valor, 0);
+        const comprovantes = pagamentosPendentes.filter(p => p.comprovativo !== null).length;
+        
+        document.getElementById('totalPendentes').innerText = total;
+        document.getElementById('pendentes7dias').innerText = ultimos7dias;
+        document.getElementById('valorTotalPendente').innerText = valorTotal.toLocaleString();
+        document.getElementById('comprovantesEnviados').innerText = comprovantes;
+    }
+
+    function exportList() { 
+        showToast(`Exportados ${filteredPendentes.length} pagamentos pendentes!`, 'success'); 
+    }
+    
+    function showToast(msg, type) { 
+        const t = document.createElement('div'); 
+        t.className = `toast ${type}`; 
+        t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':type==='error'?'fa-exclamation-circle':'fa-info-circle'}"></i><span>${msg}</span>`; 
+        document.body.appendChild(t); 
+        setTimeout(() => t.remove(), 3000); 
+    }
+
+    // Eventos
+    document.getElementById('searchBtn').addEventListener('click', filterPendentes);
+    document.getElementById('resetBtn').addEventListener('click', () => { 
+        document.getElementById('searchInput').value = ''; 
+        document.getElementById('metodoFilter').value = 'todos'; 
+        document.getElementById('periodoFilter').value = 'todos'; 
+        document.getElementById('comprovanteFilter').value = 'todos'; 
+        filterPendentes(); 
+    });
+    document.getElementById('exportBtn').addEventListener('click', exportList);
+    document.getElementById('closeDetailsModal').addEventListener('click', () => document.getElementById('detailsModal').classList.remove('active'));
+    document.getElementById('closeDetailsBtn').addEventListener('click', () => document.getElementById('detailsModal').classList.remove('active'));
+    document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+        if (currentPendente) confirmPayment(currentPendente.id);
+    });
+    document.getElementById('rejectPaymentBtn').addEventListener('click', () => {
+        if (currentPendente) rejectPayment(currentPendente.id);
+    });
+
+    // ========== TEMA DARK/LIGHT ==========
+    function initTheme() { const saved = localStorage.getItem('admin_theme'); if (saved === 'light') document.body.classList.add('light-theme'); }
+    function toggleTheme() { document.body.classList.toggle('light-theme'); localStorage.setItem('admin_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    initTheme();
+
+    // ========== MENU MOBILE ==========
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (menuToggle) menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+    window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebar.classList.remove('active'); });
+
+    updateStats();
+    renderTable();
+</script>
+</body>
+</html>
